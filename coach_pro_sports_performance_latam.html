@@ -1,0 +1,2622 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COACH PRO | Ciencia del Rendimiento Deportivo LATAM</title>
+    <meta name="description" content="Programas digitales de entrenamiento, biomecánica y acondicionamiento físico basados en evidencia científica para atletas de alto rendimiento en Latinoamérica.">
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            white: '#FFFFFF',
+                            surface: '#F8FAF9',
+                            light: '#E8F7EE',      // Verde-claro suave para fundos
+                            mint: '#22C55E',       // Verde-claro vibrante de destaque
+                            accent: '#10B981',     // Esmeralda moderno
+                            dark: '#063729',       // Verde-escuro profundo (autoridade/detalhes)
+                            ink: '#0F172A'         // Texto principal de alto contraste
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(6, 55, 41, 0.06)',
+                        'card': '0 4px 20px -2px rgba(6, 55, 41, 0.05)',
+                        'glow': '0 10px 25px -5px rgba(34, 197, 94, 0.25)'
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom Animations & Motion Design */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .glass-header {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F8FAF9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #063729;
+        }
+
+        /* Smooth image zoom on hover */
+        .img-zoom-container {
+            overflow: hidden;
+        }
+        .img-zoom-container img {
+            transition: transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .group:hover .img-zoom-container img {
+            transform: scale(1.06);
+        }
+    </style>
+</head>
+<body class="bg-brand-white text-brand-ink antialiased selection:bg-brand-light selection:text-brand-dark">
+
+    <!-- ==================== HEADER / NAVIGATION ==================== -->
+    <header class="fixed top-0 left-0 right-0 z-40 glass-header border-b border-slate-100 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                
+                <!-- Brand Logo -->
+                <a href="#" onclick="app.navigateHome(event)" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-xl bg-brand-dark flex items-center justify-center text-brand-mint shadow-sm group-hover:scale-105 transition-transform">
+                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4l8 16L20 4"/>
+                            <path d="M9 4l3 6 3-6" class="text-white"/>
+                        </svg>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-display font-extrabold text-xl tracking-tight text-brand-dark leading-none">COACH PRO</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-[0.2em] text-emerald-700 mt-0.5">Performance Lab</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation -->
+                <nav class="hidden md:flex items-center gap-8">
+                    <a href="#catalog" onclick="app.navigateHome(event, 'catalog')" data-i18n="nav.programs" class="text-sm font-medium text-slate-600 hover:text-brand-dark transition-colors">Programas</a>
+                    <a href="#benefits" onclick="app.navigateHome(event, 'benefits')" data-i18n="nav.methodology" class="text-sm font-medium text-slate-600 hover:text-brand-dark transition-colors">Metodología</a>
+                    <a href="#testimonials" onclick="app.navigateHome(event, 'testimonials')" data-i18n="nav.athletes" class="text-sm font-medium text-slate-600 hover:text-brand-dark transition-colors">Atletas</a>
+                    <a href="#faq" onclick="app.navigateHome(event, 'faq')" data-i18n="nav.faq" class="text-sm font-medium text-slate-600 hover:text-brand-dark transition-colors">Preguntas</a>
+                </nav>
+
+                <!-- Right Actions: Language Selector + Cart/Access -->
+                <div class="flex items-center gap-3 sm:gap-4">
+                    
+                    <!-- Language Switcher -->
+                    <div class="relative inline-flex items-center bg-brand-surface border border-slate-200/80 rounded-full p-1" role="group" aria-label="Language Switcher">
+                        <button onclick="app.setLanguage('es')" id="lang-es" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all duration-200 bg-brand-dark text-white shadow-xs">
+                            ES
+                        </button>
+                        <button onclick="app.setLanguage('pt')" id="lang-pt" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-slate-600 hover:text-brand-dark">
+                            PT
+                        </button>
+                        <button onclick="app.setLanguage('en')" id="lang-en" class="lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-slate-600 hover:text-brand-dark">
+                            EN
+                        </button>
+                    </div>
+
+                    <!-- Primary CTA Button (Desktop) -->
+                    <a href="#catalog" onclick="app.navigateHome(event, 'catalog')" class="hidden sm:inline-flex items-center gap-2 bg-brand-mint hover:bg-emerald-600 text-brand-dark font-semibold text-sm px-5 py-2.5 rounded-full transition-all duration-200 shadow-glow hover:shadow-md">
+                        <span data-i18n="nav.cta">Explorar</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                    </a>
+
+                    <!-- Admin Panel Trigger Button -->
+                    <button onclick="app.openAdminAuth()" title="Painel Administrativo" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-brand-surface hover:bg-brand-light text-brand-dark border border-slate-200/80 text-xs font-semibold transition-all">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5 text-emerald-700"></i>
+                        <span class="hidden lg:inline" data-i18n="nav.admin">Admin</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="app.toggleMobileMenu()" class="md:hidden p-2 rounded-xl text-slate-700 hover:bg-brand-light transition-colors" aria-label="Menu">
+                        <i data-lucide="menu" class="w-6 h-6"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-slate-100 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+            <a href="#catalog" onclick="app.toggleMobileMenu(); app.navigateHome(event, 'catalog')" data-i18n="nav.programs" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-light hover:text-brand-dark">Programas</a>
+            <a href="#benefits" onclick="app.toggleMobileMenu(); app.navigateHome(event, 'benefits')" data-i18n="nav.methodology" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-light hover:text-brand-dark">Metodología</a>
+            <a href="#testimonials" onclick="app.toggleMobileMenu(); app.navigateHome(event, 'testimonials')" data-i18n="nav.athletes" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-light hover:text-brand-dark">Atletas</a>
+            <a href="#faq" onclick="app.toggleMobileMenu(); app.navigateHome(event, 'faq')" data-i18n="nav.faq" class="block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 hover:bg-brand-light hover:text-brand-dark">Preguntas</a>
+            <button onclick="app.toggleMobileMenu(); app.openAdminAuth()" class="w-full text-left flex items-center gap-2 px-3 py-2.5 rounded-xl text-base font-semibold text-brand-dark bg-brand-light/70">
+                <i data-lucide="sliders-horizontal" class="w-4 h-4 text-emerald-700"></i>
+                <span data-i18n="nav.admin">Painel Admin</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ==================== MAIN CONTENT AREA ==================== -->
+    <main id="main-view" class="pt-20">
+        
+        <!-- 1. HERO SECTION -->
+        <section class="relative overflow-hidden bg-gradient-to-b from-brand-light/60 via-white to-white pt-12 pb-20 lg:pt-20 lg:pb-28">
+            <!-- Subtle decorative grid/blur -->
+            <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-[500px] h-[500px] bg-brand-mint/10 rounded-full blur-3xl pointer-events-none"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+                    
+                    <!-- Left Column: Copy & CTAs -->
+                    <div class="lg:col-span-7 space-y-7 animate-fade-up">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-light border border-emerald-200/80 text-brand-dark text-xs font-semibold tracking-wide">
+                            <span class="w-2 h-2 rounded-full bg-brand-mint animate-pulse"></span>
+                            <span data-i18n="hero.badge">CIENCIA DEPORTIVA APLICADA · LATAM</span>
+                        </div>
+
+                        <h1 data-i18n="hero.title" class="font-display font-extrabold text-4xl sm:text-5xl lg:text-6xl text-brand-dark tracking-tight leading-[1.1]">
+                            Eleva tu rendimiento físico con protocolos de élite.
+                        </h1>
+
+                        <p data-i18n="hero.subtitle" class="text-base sm:text-lg text-slate-600 max-w-2xl leading-relaxed">
+                            Sistemas digitales de entrenamiento, biomecánica y preparación física diseñados por especialistas para atletas, futbolistas y entusiastas que buscan resultados medibles.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+                            <a href="#catalog" class="inline-flex items-center justify-center gap-2.5 bg-brand-dark hover:bg-emerald-950 text-white font-semibold px-7 py-4 rounded-2xl transition-all duration-200 shadow-lg hover:shadow-xl">
+                                <span data-i18n="hero.ctaPrimary">Ver Catálogo de Programas</span>
+                                <i data-lucide="arrow-right" class="w-5 h-5 text-brand-mint"></i>
+                            </a>
+                            <a href="#benefits" class="inline-flex items-center justify-center gap-2 bg-white hover:bg-brand-light/70 text-brand-dark border border-slate-200 font-semibold px-7 py-4 rounded-2xl transition-all duration-200">
+                                <i data-lucide="play-circle" class="w-5 h-5 text-emerald-600"></i>
+                                <span data-i18n="hero.ctaSecondary">Nuestra Metodología</span>
+                            </a>
+                        </div>
+
+                        <!-- Authority Metrics -->
+                        <div class="grid grid-cols-3 gap-6 pt-6 border-t border-slate-100 max-w-lg">
+                            <div>
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-dark">+18.5k</p>
+                                <p data-i18n="hero.stat1" class="text-xs sm:text-sm text-slate-500 mt-0.5">Atletas en LATAM</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-dark">98.4%</p>
+                                <p data-i18n="hero.stat2" class="text-xs sm:text-sm text-slate-500 mt-0.5">Satisfacción</p>
+                            </div>
+                            <div>
+                                <p class="font-display font-extrabold text-2xl sm:text-3xl text-brand-dark">14</p>
+                                <p data-i18n="hero.stat3" class="text-xs sm:text-sm text-slate-500 mt-0.5">Países activos</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: High-Impact Visual Card -->
+                    <div class="lg:col-span-5 relative animate-fade-up" style="animation-delay: 0.15s;">
+                        <div class="relative rounded-3xl overflow-hidden shadow-2xl border-4 border-white aspect-[4/5] bg-slate-100">
+                            <img 
+                                src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=1000&q=85" 
+                                alt="Atleta entrenando fuerza y potencia" 
+                                onerror="this.src='https://placehold.co/800x1000/063729/E8F7EE?text=COACH+PRO'"
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/80 via-transparent to-transparent"></div>
+                            
+                            <!-- Floating Performance Telemetry Badge -->
+                            <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md rounded-2xl p-4 shadow-lg border border-emerald-100">
+                                <div class="flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-xl bg-brand-light flex items-center justify-center text-brand-dark">
+                                            <i data-lucide="activity" class="w-5 h-5 text-emerald-600"></i>
+                                        </div>
+                                        <div>
+                                            <p data-i18n="hero.cardTitle" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Protocolo Validado</p>
+                                            <p data-i18n="hero.cardSub" class="text-sm font-semibold text-brand-dark">+22% Potencia Explosiva en 8 Semanas</p>
+                                        </div>
+                                    </div>
+                                    <span class="px-2.5 py-1 rounded-lg bg-brand-mint/20 text-brand-dark font-bold text-xs">VO2 Max</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. CATALOG & CATEGORY FILTERS SECTION -->
+        <section id="catalog" class="py-20 bg-brand-surface border-y border-slate-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <!-- Section Header -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div class="max-w-2xl">
+                        <span data-i18n="catalog.eyebrow" class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">CATÁLOGO OFICIAL</span>
+                        <h2 data-i18n="catalog.title" class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark mt-2">
+                            Programas de Alto Rendimiento
+                        </h2>
+                        <p data-i18n="catalog.subtitle" class="text-slate-600 mt-3 text-base">
+                            Selecciona tu disciplina y accede de inmediato a planificaciones estructuradas, guías en video HD y hojas de seguimiento.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Category Filter Pills -->
+                <div id="category-filters" class="flex items-center gap-2.5 overflow-x-auto pb-4 mb-8 no-scrollbar">
+                    <!-- Injected dynamically via JS -->
+                </div>
+
+                <!-- Products Grid -->
+                <div id="products-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Product Cards injected dynamically via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- 3. BENEFITS & METHODOLOGY SECTION -->
+        <section id="benefits" class="py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span data-i18n="benefits.eyebrow" class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">POR QUÉ COACH PRO</span>
+                    <h2 data-i18n="benefits.title" class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark mt-2">
+                        Ingeniería deportiva al alcance de tu entrenamiento
+                    </h2>
+                    <p data-i18n="benefits.subtitle" class="text-slate-600 mt-4">
+                        Eliminamos la improvisación. Cada infoproducto combina fisiología del ejercicio, periodización moderna y herramientas prácticas.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Benefit 1 -->
+                    <div class="p-7 rounded-3xl bg-brand-surface border border-slate-100 hover:border-emerald-200 transition-all duration-300 hover:shadow-soft group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-dark flex items-center justify-center mb-5 group-hover:bg-brand-mint group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="microscope" class="w-6 h-6"></i>
+                        </div>
+                        <h3 data-i18n="benefits.b1Title" class="font-display font-bold text-lg text-brand-dark mb-2">Basado en Evidencia</h3>
+                        <p data-i18n="benefits.b1Desc" class="text-sm text-slate-600 leading-relaxed">
+                            Cargas, volúmenes y descansos calibrados según literatura científica actual en ciencias del deporte.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 2 -->
+                    <div class="p-7 rounded-3xl bg-brand-surface border border-slate-100 hover:border-emerald-200 transition-all duration-300 hover:shadow-soft group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-dark flex items-center justify-center mb-5 group-hover:bg-brand-mint group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="smartphone" class="w-6 h-6"></i>
+                        </div>
+                        <h3 data-i18n="benefits.b2Title" class="font-display font-bold text-lg text-brand-dark mb-2">Acceso Inmediato 24/7</h3>
+                        <p data-i18n="benefits.b2Desc" class="text-sm text-slate-600 leading-relaxed">
+                            Descarga instantánea en cualquier dispositivo. Lleva tus rutinas y videos técnicos directo al gimnasio o cancha.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 3 -->
+                    <div class="p-7 rounded-3xl bg-brand-surface border border-slate-100 hover:border-emerald-200 transition-all duration-300 hover:shadow-soft group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-dark flex items-center justify-center mb-5 group-hover:bg-brand-mint group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="bar-chart-3" class="w-6 h-6"></i>
+                        </div>
+                        <h3 data-i18n="benefits.b3Title" class="font-display font-bold text-lg text-brand-dark mb-2">Métricas & Progresión</h3>
+                        <p data-i18n="benefits.b3Desc" class="text-sm text-slate-600 leading-relaxed">
+                            Incluye plantillas automatizadas de control de cargas, ritmo de carrera y evolución semanal.
+                        </p>
+                    </div>
+
+                    <!-- Benefit 4 -->
+                    <div class="p-7 rounded-3xl bg-brand-surface border border-slate-100 hover:border-emerald-200 transition-all duration-300 hover:shadow-soft group">
+                        <div class="w-12 h-12 rounded-2xl bg-brand-light text-brand-dark flex items-center justify-center mb-5 group-hover:bg-brand-mint group-hover:text-brand-dark transition-colors">
+                            <i data-lucide="shield-check" class="w-6 h-6"></i>
+                        </div>
+                        <h3 data-i18n="benefits.b4Title" class="font-display font-bold text-lg text-brand-dark mb-2">Garantía Total 15 Días</h3>
+                        <p data-i18n="benefits.b4Desc" class="text-sm text-slate-600 leading-relaxed">
+                            Prueba el sistema sin riesgos. Si no supera tus expectativas técnicas, reembolsamos el 100% de tu inversión.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. TESTIMONIALS SECTION -->
+        <section id="testimonials" class="py-24 bg-brand-dark text-white relative overflow-hidden">
+            <!-- Subtle decorative circle -->
+            <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-brand-mint/10 rounded-full blur-3xl pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+                    <div>
+                        <span data-i18n="testimonials.eyebrow" class="text-xs font-bold uppercase tracking-[0.18em] text-brand-mint">COMUNIDAD LATAM</span>
+                        <h2 data-i18n="testimonials.title" class="font-display font-extrabold text-3xl sm:text-4xl text-white mt-2">
+                            Resultados reales en toda la región
+                        </h2>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm text-emerald-200">
+                        <div class="flex text-brand-mint">
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                        </div>
+                        <span data-i18n="testimonials.rating">4.9/5 basado en +2,400 reseñas verificadas</span>
+                    </div>
+                </div>
+
+                <div id="testimonials-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <!-- Injected via JS based on language -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. FAQ SECTION -->
+        <section id="faq" class="py-24 bg-brand-surface">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-14">
+                    <span data-i18n="faq.eyebrow" class="text-xs font-bold uppercase tracking-[0.18em] text-emerald-700">SOPORTE & DUDAS</span>
+                    <h2 data-i18n="faq.title" class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark mt-2">
+                        Preguntas Frecuentes
+                    </h2>
+                </div>
+
+                <div id="faq-container" class="space-y-4">
+                    <!-- FAQ Accordions injected via JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==================== SINGLE PRODUCT VIEW (SPA PAGE) ==================== -->
+    <section id="product-detail-view" class="hidden pt-28 pb-24 bg-white min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Breadcrumb / Back Button -->
+            <button onclick="app.navigateHome(event, 'catalog')" class="inline-flex items-center gap-2 text-sm font-semibold text-slate-600 hover:text-brand-dark mb-8 group transition-colors">
+                <div class="w-8 h-8 rounded-full bg-brand-surface border border-slate-200 flex items-center justify-center group-hover:bg-brand-light transition-colors">
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                </div>
+                <span data-i18n="detail.back">Volver al catálogo</span>
+            </button>
+
+            <div id="product-detail-content">
+                <!-- Populated dynamically when user selects a product -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ADMIN DASHBOARD VIEW ==================== -->
+    <section id="admin-view" class="hidden pt-28 pb-24 bg-brand-surface min-h-screen">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Top Bar -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-8 border-b border-slate-200/80">
+                <div>
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-bold mb-2">
+                        <span class="w-2 h-2 rounded-full bg-brand-mint"></span>
+                        <span data-i18n="admin.badge">COACH PRO STUDIO · GESTIÓN DE INFOPRODUCTOS</span>
+                    </div>
+                    <h1 data-i18n="admin.title" class="font-display font-extrabold text-2xl sm:text-3xl text-brand-dark">Panel Administrativo</h1>
+                    <p data-i18n="admin.subtitle" class="text-sm text-slate-500 mt-1">Registra programas, adjunta archivos digitales (PDF, hojas de cálculo, videos) y monitorea tus ventas en la nube.</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button onclick="app.openProductFormModal()" class="inline-flex items-center gap-2 px-5 py-3 rounded-2xl bg-brand-mint hover:bg-emerald-500 text-brand-dark font-display font-bold text-sm shadow-glow transition-all">
+                        <i data-lucide="plus" class="w-4 h-4"></i>
+                        <span data-i18n="admin.newProduct">Nuevo Infoproducto</span>
+                    </button>
+                    <button onclick="app.navigateHome(event)" class="inline-flex items-center gap-2 px-4 py-3 rounded-2xl bg-white border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold text-sm transition-colors">
+                        <i data-lucide="store" class="w-4 h-4"></i>
+                        <span data-i18n="admin.viewStore">Ver Tienda</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Admin KPI Metrics -->
+            <div id="admin-metrics" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 my-8">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Admin Navigation Tabs -->
+            <div class="flex items-center gap-2 border-b border-slate-200 mb-8">
+                <button onclick="app.setAdminTab('products')" id="admin-tab-products" data-i18n="admin.tabProducts" class="px-5 py-3 text-sm font-display font-bold border-b-2 border-brand-dark text-brand-dark transition-colors">
+                    Infoproductos & Archivos
+                </button>
+                <button onclick="app.setAdminTab('orders')" id="admin-tab-orders" data-i18n="admin.tabOrders" class="px-5 py-3 text-sm font-display font-bold border-b-2 border-transparent text-slate-500 hover:text-brand-dark transition-colors">
+                    Ventas & Entregas
+                </button>
+            </div>
+
+            <!-- Tab Content: Products Manager -->
+            <div id="admin-panel-products" class="space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+            <!-- Tab Content: Orders Manager -->
+            <div id="admin-panel-orders" class="hidden space-y-4">
+                <!-- Populated dynamically -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="bg-white border-t border-slate-200/80 pt-16 pb-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-100">
+                
+                <!-- Brand Col -->
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-brand-dark flex items-center justify-center text-brand-mint">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                                <path d="M4 4l8 16L20 4"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-extrabold text-xl text-brand-dark">COACH PRO</span>
+                    </div>
+                    <p data-i18n="footer.desc" class="text-sm text-slate-500 max-w-sm leading-relaxed">
+                        Plataforma líder en educación y programación deportiva digital en Latinoamérica. Transformamos ciencia del movimiento en resultados atléticos.
+                    </p>
+                    <div class="flex items-center gap-3 pt-2">
+                        <span class="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-800 bg-brand-light px-3 py-1.5 rounded-full">
+                            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+                            <span data-i18n="footer.secure">Pagos 100% Encriptados · LATAM & Global</span>
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Categories Col -->
+                <div class="md:col-span-3 space-y-3">
+                    <h4 data-i18n="footer.col1" class="font-display font-bold text-sm text-brand-dark uppercase tracking-wider">Especialidades</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li><a href="#catalog" onclick="app.filterAndNavigate('strength')" data-i18n="cat.strength" class="hover:text-brand-dark transition-colors">Musculación e Hipertrofia</a></li>
+                        <li><a href="#catalog" onclick="app.filterAndNavigate('running')" data-i18n="cat.running" class="hover:text-brand-dark transition-colors">Running y Velocidad</a></li>
+                        <li><a href="#catalog" onclick="app.filterAndNavigate('football')" data-i18n="cat.football" class="hover:text-brand-dark transition-colors">Fútbol de Alto Rendimiento</a></li>
+                        <li><a href="#catalog" onclick="app.filterAndNavigate('endurance')" data-i18n="cat.endurance" class="hover:text-brand-dark transition-colors">Resistencia y Condición</a></li>
+                    </ul>
+                </div>
+
+                <!-- Support Col -->
+                <div class="md:col-span-4 space-y-3">
+                    <h4 data-i18n="footer.col2" class="font-display font-bold text-sm text-brand-dark uppercase tracking-wider">Atención al Atleta</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="mail" class="w-4 h-4 text-emerald-600"></i>
+                            <span>soporte@coachpro.sport</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i data-lucide="globe" class="w-4 h-4 text-emerald-600"></i>
+                            <span data-i18n="footer.regions">México · Colombia · Brasil · Argentina · Chile · Perú</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>© 2026 COACH PRO Performance Lab. <span data-i18n="footer.rights">Todos los derechos reservados.</span></p>
+                <div class="flex items-center gap-6">
+                    <a href="#faq" data-i18n="footer.terms" class="hover:text-slate-600">Términos de Uso</a>
+                    <a href="#faq" data-i18n="footer.privacy" class="hover:text-slate-600">Privacidad</a>
+                    <a href="#faq" data-i18n="footer.guarantee" class="hover:text-slate-600">Política de Garantía</a>
+                    <button onclick="app.openAdminAuth()" class="hover:text-brand-dark font-medium transition-colors">Admin</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== ADMIN ACCESS PIN MODAL ==================== -->
+    <div id="admin-auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-2xl border border-slate-100 animate-fade-up">
+            <div class="px-6 py-5 bg-brand-surface border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-brand-dark text-brand-mint flex items-center justify-center">
+                        <i data-lucide="key-round" class="w-4 h-4"></i>
+                    </div>
+                    <span data-i18n="adminAuth.title" class="font-display font-bold text-brand-dark text-base">Acceso del Propietario</span>
+                </div>
+                <button onclick="app.closeAdminAuth()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form onsubmit="app.verifyAdminPin(event)" class="p-6 space-y-4">
+                <p data-i18n="adminAuth.desc" class="text-sm text-slate-600">Ingresa la clave de acceso administrativo para gestionar tus infoproductos y archivos digitales.</p>
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5"><span data-i18n="adminAuth.pinLabel">PIN de Acceso (Por defecto:</span> <span class="font-mono text-emerald-700">2026</span>)</label>
+                    <input type="password" id="admin-pin-input" required placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-center font-mono text-lg tracking-widest focus:outline-none focus:border-brand-dark">
+                    <p id="admin-pin-error" data-i18n="adminAuth.pinError" class="hidden text-xs text-rose-600 font-semibold mt-1.5">PIN incorrecto. Intenta con 2026.</p>
+                </div>
+                <button type="submit" data-i18n="adminAuth.submitBtn" class="w-full py-3.5 rounded-2xl bg-brand-dark hover:bg-emerald-950 text-white font-display font-bold text-sm transition-all">
+                    Entrar al Panel
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== ADMIN PRODUCT EDITOR MODAL ==================== -->
+    <div id="admin-product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-100 my-8 animate-fade-up">
+            <div class="px-6 py-5 bg-brand-surface border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-brand-dark text-brand-mint flex items-center justify-center">
+                        <i data-lucide="package-plus" class="w-4 h-4"></i>
+                    </div>
+                    <span id="admin-form-title" class="font-display font-bold text-brand-dark text-base">Registrar Nuevo Infoproducto</span>
+                </div>
+                <button onclick="app.closeProductFormModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <form id="admin-product-form" onsubmit="app.saveAdminProduct(event)" class="p-6 sm:p-7 space-y-5 max-h-[80vh] overflow-y-auto">
+                <input type="hidden" id="prod-edit-id">
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label data-i18n="adminForm.categoryLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Modalidad / Categoría *</label>
+                        <select id="prod-category" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-brand-dark">
+                            <option value="strength" data-i18n="cat.strength">Musculación</option>
+                            <option value="running" data-i18n="cat.running">Corrida & Velocidad</option>
+                            <option value="football" data-i18n="cat.football">Fútbol</option>
+                            <option value="endurance" data-i18n="cat.endurance">Resistencia & Condición</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label data-i18n="adminForm.weeksLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Duración (Semanas) *</label>
+                        <input type="number" id="prod-weeks" min="1" max="52" value="8" required class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-dark">
+                    </div>
+                </div>
+
+                <!-- Titles per language -->
+                <div class="p-4 rounded-2xl bg-brand-surface border border-slate-200/70 space-y-3">
+                    <p data-i18n="adminForm.titlesSection" class="text-xs font-bold uppercase tracking-wider text-emerald-700">Título del Infoproducto</p>
+                    <div>
+                        <label data-i18n="adminForm.titlePtLabel" class="block text-[11px] font-semibold text-slate-600 mb-1">Portugués (PT-BR) *</label>
+                        <input type="text" id="prod-title-pt" required placeholder="Ej: Planilla Avanzada de Hipertrofia 12 Semanas" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-brand-dark">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label data-i18n="adminForm.titleEsLabel" class="block text-[11px] font-semibold text-slate-600 mb-1">Español (LATAM - opcional)</label>
+                            <input type="text" id="prod-title-es" placeholder="Si está vacío, usa el título principal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-brand-dark">
+                        </div>
+                        <div>
+                            <label data-i18n="adminForm.titleEnLabel" class="block text-[11px] font-semibold text-slate-600 mb-1">Inglés (Opcional)</label>
+                            <input type="text" id="prod-title-en" placeholder="Si está vacío, usa el título principal" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-brand-dark">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Prices -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label data-i18n="adminForm.pricePtLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Precio Brasil (BRL) *</label>
+                        <input type="text" id="prod-price-pt" required placeholder="Ej: R$ 197" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-dark">
+                    </div>
+                    <div>
+                        <label data-i18n="adminForm.priceUsdLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Precio Internacional / LATAM (USD) *</label>
+                        <input type="text" id="prod-price-usd" required placeholder="Ej: $49 USD" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-dark">
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div>
+                    <label data-i18n="adminForm.descLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Descripción Comercial *</label>
+                    <textarea id="prod-desc" rows="3" required placeholder="Describe los beneficios, metodología y resultados esperados..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-dark"></textarea>
+                </div>
+
+                <!-- Cover Image -->
+                <div>
+                    <label data-i18n="adminForm.imageLabel" class="block text-xs font-bold text-slate-700 mb-1.5">URL de la Imagen de Portada</label>
+                    <input type="url" id="prod-image" placeholder="https://images.unsplash.com/..." class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-dark">
+                </div>
+
+                <!-- Digital Deliverable Files Section -->
+                <div class="p-4 rounded-2xl bg-brand-light/60 border border-emerald-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-bold uppercase tracking-wider text-brand-dark flex items-center gap-1.5">
+                            <i data-lucide="file-check-2" class="w-4 h-4 text-emerald-700"></i>
+                            <span data-i18n="adminForm.filesTitle">Archivos Digitales del Infoproducto (Entrega al Cliente)</span>
+                        </span>
+                    </div>
+                    <p data-i18n="adminForm.filesDesc" class="text-xs text-slate-600">Agrega los enlaces directos de los archivos (Google Drive, PDF, Hoja Excel, Notion, Área de Videos) o selecciona un archivo local.</p>
+                    
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label data-i18n="adminForm.fileNameLabel" class="block text-[11px] font-bold text-slate-700 mb-1">Nombre del Archivo Principal *</label>
+                            <input type="text" id="prod-file-name" required placeholder="Ej: Guia_Entrenamiento_v2.pdf" class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm bg-white focus:outline-none focus:border-brand-dark">
+                        </div>
+                        <div>
+                            <label data-i18n="adminForm.fileUrlLabel" class="block text-[11px] font-bold text-slate-700 mb-1">Enlace de Descarga / Acceso *</label>
+                            <input type="url" id="prod-file-url" required placeholder="https://drive.google.com/..." class="w-full px-3.5 py-2.5 rounded-xl border border-emerald-200 text-sm bg-white focus:outline-none focus:border-brand-dark">
+                        </div>
+                    </div>
+
+                    <div class="pt-1">
+                        <label class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white border border-emerald-200 text-xs font-semibold text-brand-dark hover:bg-emerald-50 cursor-pointer transition-colors">
+                            <i data-lucide="upload-cloud" class="w-4 h-4 text-emerald-700"></i>
+                            <span data-i18n="adminForm.attachLocal">Adjuntar archivo desde la computadora (completa el nombre)</span>
+                            <input type="file" onchange="app.handleLocalFileSelect(event)" class="hidden" accept=".pdf,.xlsx,.xls,.zip,.mp4,.docx">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Included Bullets -->
+                <div>
+                    <label data-i18n="adminForm.includesLabel" class="block text-xs font-bold text-slate-700 mb-1.5">Elementos incluidos (1 por línea)</label>
+                    <textarea id="prod-includes" rows="3" placeholder="Hoja de cálculo automatizada&#10;Guía en PDF con +50 ejercicios&#10;Acceso vitalicio y actualizaciones" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-dark"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-3 border-t border-slate-100">
+                    <button type="button" onclick="app.closeProductFormModal()" data-i18n="adminForm.cancelBtn" class="px-5 py-3 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100">
+                        Cancelar
+                    </button>
+                    <button type="submit" id="admin-save-prod-btn" class="px-6 py-3 rounded-xl bg-brand-dark hover:bg-emerald-950 text-white font-display font-bold text-sm shadow-md flex items-center gap-2">
+                        <i data-lucide="save" class="w-4 h-4 text-brand-mint"></i>
+                        <span data-i18n="adminForm.saveBtn">Guardar Infoproducto</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==================== CHECKOUT MODAL ==================== -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm transition-opacity">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-100 animate-fade-up">
+            
+            <!-- Modal Header -->
+            <div class="px-6 py-5 bg-brand-surface border-b border-slate-100 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-lg bg-brand-dark text-brand-mint flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    </div>
+                    <span data-i18n="checkout.header" class="font-display font-bold text-brand-dark text-base">Checkout Seguro COACH PRO</span>
+                </div>
+                <button onclick="app.closeCheckout()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div id="checkout-body" class="p-6 sm:p-7">
+                <!-- Populated dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC & I18N DATA ==================== -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, doc, setDoc, deleteDoc, addDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        /**
+         * COACH PRO SPORTS PERFORMANCE - CORE APPLICATION + CLOUD ADMIN
+         * Localization (ES, PT-BR, EN) + Dynamic Catalog + Admin CMS + Cloud Persistence
+         */
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'coachpro-sports-latam';
+        const firebaseConfig = typeof __firebase_config !== 'undefined' ? JSON.parse(__firebase_config) : null;
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+
+        if (firebaseConfig) {
+            const fbApp = initializeApp(firebaseConfig);
+            db = getFirestore(fbApp);
+            auth = getAuth(fbApp);
+        }
+
+        const I18N = {
+            es: {
+                nav: {
+                    programs: "Programas",
+                    methodology: "Metodología",
+                    athletes: "Atletas",
+                    faq: "Preguntas",
+                    cta: "Explorar",
+                    admin: "Admin"
+                },
+                hero: {
+                    badge: "CIENCIA DEPORTIVA APLICADA · LATAM",
+                    title: "Eleva tu rendimiento físico con protocolos de élite.",
+                    subtitle: "Sistemas digitales de entrenamiento, biomecánica y preparación física diseñados por especialistas para atletas, futbolistas y entusiastas que buscan resultados medibles.",
+                    ctaPrimary: "Ver Catálogo de Programas",
+                    ctaSecondary: "Nuestra Metodología",
+                    stat1: "Atletas en LATAM",
+                    stat2: "Satisfacción",
+                    stat3: "Países activos",
+                    cardTitle: "Protocolo Validado",
+                    cardSub: "+22% Potencia Explosiva en 8 Semanas"
+                },
+                catalog: {
+                    eyebrow: "CATÁLOGO OFICIAL",
+                    title: "Programas de Alto Rendimiento",
+                    subtitle: "Selecciona tu disciplina y accede de inmediato a planificaciones estructuradas, guías en video HD y hojas de seguimiento.",
+                    viewDetails: "Ver detalles",
+                    buyNow: "Adquirir",
+                    weeks: "semanas",
+                    level: "Nivel"
+                },
+                cat: {
+                    all: "Todos los Programas",
+                    strength: "Musculación",
+                    running: "Corrida & Velocidad",
+                    football: "Fútbol",
+                    endurance: "Resistencia & Condición"
+                },
+                benefits: {
+                    eyebrow: "POR QUÉ COACH PRO",
+                    title: "Ingeniería deportiva al alcance de tu entrenamiento",
+                    subtitle: "Eliminamos la improvisación. Cada infoproducto combina fisiología del ejercicio, periodización moderna y herramientas prácticas.",
+                    b1Title: "Basado en Evidencia",
+                    b1Desc: "Cargas, volúmenes y descansos calibrados según literatura científica actual en ciencias del deporte.",
+                    b2Title: "Acceso Inmediato 24/7",
+                    b2Desc: "Descarga instantánea en cualquier dispositivo. Lleva tus rutinas y videos técnicos directo al gimnasio o cancha.",
+                    b3Title: "Métricas & Progresión",
+                    b3Desc: "Incluye plantillas automatizadas de control de cargas, ritmo de carrera y evolución semanal.",
+                    b4Title: "Garantía Total 15 Días",
+                    b4Desc: "Prueba el sistema sin riesgos. Si no supera tus expectativas técnicas, reembolsamos el 100% de tu inversión."
+                },
+                testimonials: {
+                    eyebrow: "COMUNIDAD LATAM",
+                    title: "Resultados reales en toda la región",
+                    rating: "4.9/5 basado en +2,400 reseñas verificadas"
+                },
+                faq: {
+                    eyebrow: "SOPORTE & DUDAS",
+                    title: "Preguntas Frecuentes"
+                },
+                detail: {
+                    back: "Volver al catálogo",
+                    includes: "Qué incluye este programa digital:",
+                    guarantee: "Garantía de satisfacción de 15 días incluida",
+                    instant: "Entrega digital inmediata vía correo y área de miembros",
+                    cta: "Comprar Programa Ahora",
+                    modulesTitle: "Estructura del Programa"
+                },
+                checkout: {
+                    header: "Checkout Seguro COACH PRO",
+                    summary: "Resumen de tu inversión",
+                    nameLabel: "Nombre completo",
+                    namePlaceholder: "Ej. Mateo Rodríguez",
+                    emailLabel: "Correo electrónico (recibirás tu acceso aquí)",
+                    emailPlaceholder: "mateo@ejemplo.com",
+                    countryLabel: "País / Método local",
+                    payBtn: "Confirmar y Acceder Ahora",
+                    processing: "Procesando inscripción segura...",
+                    successTitle: "¡Acceso Confirmado!",
+                    successMsg: "Hemos enviado las credenciales y enlaces de descarga inmediata a tu correo electrónico.",
+                    closeBtn: "Volver a la tienda",
+                    secureNote: "Transacción protegida con cifrado SSL de 256 bits."
+                },
+                footer: {
+                    desc: "Plataforma líder en educación y programación deportiva digital en Latinoamérica. Transformamos ciencia del movimiento en resultados atléticos.",
+                    secure: "Pagos 100% Encriptados · LATAM & Global",
+                    col1: "Especialidades",
+                    col2: "Atención al Atleta",
+                    regions: "México · Colombia · Brasil · Argentina · Chile · Perú",
+                    rights: "Todos los derechos reservados.",
+                    terms: "Términos de Uso",
+                    privacy: "Privacidad",
+                    guarantee: "Política de Garantía"
+                },
+                admin: {
+                    badge: "COACH PRO STUDIO · GESTIÓN DE INFOPRODUCTOS",
+                    title: "Panel Administrativo",
+                    subtitle: "Registra programas, adjunta archivos digitales (PDF, hojas de cálculo, videos) y monitorea tus ventas en la nube.",
+                    newProduct: "Nuevo Infoproducto",
+                    viewStore: "Ver Tienda",
+                    tabProducts: "Infoproductos & Archivos",
+                    tabOrders: "Ventas & Entregas",
+                    kpiActive: "Infoproductos Activos",
+                    kpiFiles: "Archivos Vinculados",
+                    kpiOrders: "Pedidos Realizados",
+                    kpiCloud: "Estado de la Nube",
+                    kpiSynced: "Sincronizado",
+                    noFile: "Ningún archivo adjunto",
+                    testFile: "Probar Archivo",
+                    editBtn: "Editar",
+                    emptyOrdersTitle: "Aún no hay ventas registradas",
+                    emptyOrdersDesc: "Cuando un cliente complete el checkout en la tienda, el pedido y la entrega del archivo aparecerán aquí.",
+                    deliveredBadge: "Entregado",
+                    clientLabel: "Cliente:",
+                    viaLabel: "Vía",
+                    releasedFileLabel: "Archivo Digital Liberado:"
+                },
+                adminAuth: {
+                    title: "Acceso del Propietario",
+                    desc: "Ingresa la clave de acceso administrativo para gestionar tus infoproductos y archivos digitales.",
+                    pinLabel: "PIN de Acceso (Por defecto:",
+                    pinError: "PIN incorrecto. Intenta con 2026.",
+                    submitBtn: "Entrar al Panel"
+                },
+                adminForm: {
+                    createTitle: "Registrar Nuevo Infoproducto",
+                    editTitle: "Editar Infoproducto & Archivos",
+                    categoryLabel: "Modalidad / Categoría *",
+                    weeksLabel: "Duración (Semanas) *",
+                    titlesSection: "Título del Infoproducto",
+                    titlePtLabel: "Portugués (PT-BR) *",
+                    titleEsLabel: "Español (LATAM - opcional)",
+                    titleEnLabel: "Inglés (Opcional)",
+                    pricePtLabel: "Precio Brasil (BRL) *",
+                    priceUsdLabel: "Precio Internacional / LATAM (USD) *",
+                    descLabel: "Descripción Comercial *",
+                    imageLabel: "URL de la Imagen de Portada",
+                    filesTitle: "Archivos Digitales del Infoproducto (Entrega al Cliente)",
+                    filesDesc: "Agrega los enlaces directos de los archivos (Google Drive, PDF, Hoja Excel, Notion, Área de Videos) o selecciona un archivo local.",
+                    fileNameLabel: "Nombre del Archivo Principal *",
+                    fileUrlLabel: "Enlace de Descarga / Acceso *",
+                    attachLocal: "Adjuntar archivo desde la computadora (completa el nombre)",
+                    includesLabel: "Elementos incluidos (1 por línea)",
+                    cancelBtn: "Cancelar",
+                    saveBtn: "Guardar Infoproducto"
+                }
+            },
+            pt: {
+                nav: {
+                    programs: "Programas",
+                    methodology: "Metodologia",
+                    athletes: "Atletas",
+                    faq: "Dúvidas",
+                    cta: "Explorar",
+                    admin: "Admin"
+                },
+                hero: {
+                    badge: "CIÊNCIA ESPORTIVA APLICADA · LATAM",
+                    title: "Eleve sua performance física com protocolos de elite.",
+                    subtitle: "Sistemas digitais de treinamento, biomecânica e preparação física desenvolvidos por especialistas para atletas, jogadores e praticantes que buscam evolução real.",
+                    ctaPrimary: "Ver Catálogo de Programas",
+                    ctaSecondary: "Nossa Metodologia",
+                    stat1: "Atletas na LATAM",
+                    stat2: "Satisfação",
+                    stat3: "Países ativos",
+                    cardTitle: "Protocolo Validado",
+                    cardSub: "+22% Potência Explosiva em 8 Semanas"
+                },
+                catalog: {
+                    eyebrow: "CATÁLOGO OFICIAL",
+                    title: "Programas de Alta Performance",
+                    subtitle: "Escolha sua modalidade e tenha acesso imediato a planilhas periodizadas, vídeos técnicos em HD e protocolos de evolução.",
+                    viewDetails: "Ver detalhes",
+                    buyNow: "Comprar",
+                    weeks: "semanas",
+                    level: "Nível"
+                },
+                cat: {
+                    all: "Todos os Programas",
+                    strength: "Musculação",
+                    running: "Corrida & Velocidade",
+                    football: "Futebol",
+                    endurance: "Resistência & Condicionamento"
+                },
+                benefits: {
+                    eyebrow: "POR QUE A COACH PRO",
+                    title: "Engenharia esportiva aplicada ao seu treino",
+                    subtitle: "Sem achismos. Cada infoproduto une fisiologia do exercício, periodização avançada e ferramentas práticas.",
+                    b1Title: "Baseado em Evidências",
+                    b1Desc: "Cargas, volumes e intervalos calibrados conforme as pesquisas mais atuais das ciências do esporte.",
+                    b2Title: "Acesso Imediato 24/7",
+                    b2Desc: "Download instantâneo em qualquer celular ou computador. Leve seus treinos direto para a academia ou campo.",
+                    b3Title: "Métricas & Progressão",
+                    b3Desc: "Acompanha planilhas inteligentes para controle de carga, pace de corrida e evolução semanal.",
+                    b4Title: "Garantia Blindada 15 Dias",
+                    b4Desc: "Teste o método sem riscos. Se não superar suas expectativas, devolvemos 100% do seu investimento."
+                },
+                testimonials: {
+                    eyebrow: "COMUNIDADE LATAM",
+                    title: "Resultados reais em toda a América Latina",
+                    rating: "4.9/5 baseado em +2.400 avaliações verificadas"
+                },
+                faq: {
+                    eyebrow: "SUPORTE & DÚVIDAS",
+                    title: "Perguntas Frequentes"
+                },
+                detail: {
+                    back: "Voltar ao catálogo",
+                    includes: "O que está incluído neste programa:",
+                    guarantee: "Garantia incondicional de 15 dias incluída",
+                    instant: "Acesso digital imediato por e-mail e área de membros",
+                    cta: "Garantir Acesso Agora",
+                    modulesTitle: "Estrutura do Programa"
+                },
+                checkout: {
+                    header: "Checkout Seguro COACH PRO",
+                    summary: "Resumo do seu pedido",
+                    nameLabel: "Nome completo",
+                    namePlaceholder: "Ex. Lucas Almeida",
+                    emailLabel: "Seu melhor e-mail (enviaremos o acesso aqui)",
+                    emailPlaceholder: "lucas@exemplo.com.br",
+                    countryLabel: "Forma de pagamento (PIX / Cartão)",
+                    payBtn: "Finalizar e Acessar Agora",
+                    processing: "Processando inscrição segura...",
+                    successTitle: "Acesso Liberado!",
+                    successMsg: "Enviamos seus dados de acesso e os links para download imediato no seu e-mail.",
+                    closeBtn: "Voltar à loja",
+                    secureNote: "Transação protegida com criptografia SSL de 256 bits."
+                },
+                footer: {
+                    desc: "Plataforma referência em educação e periodização esportiva digital na América Latina. Transformamos ciência do movimento em performance atlética.",
+                    secure: "Pagamentos 100% Criptografados · PIX & Cartões",
+                    col1: "Modalidades",
+                    col2: "Suporte ao Atleta",
+                    regions: "Brasil · México · Colômbia · Argentina · Chile · Peru",
+                    rights: "Todos os direitos reservados.",
+                    terms: "Termos de Uso",
+                    privacy: "Privacidade",
+                    guarantee: "Política de Garantia"
+                },
+                admin: {
+                    badge: "COACH PRO STUDIO · GESTÃO DE INFOPRODUTOS",
+                    title: "Painel Administrativo",
+                    subtitle: "Cadastre programas, anexe arquivos digitais (PDF, planilhas, vídeos) e acompanhe suas vendas na nuvem.",
+                    newProduct: "Novo Infoproduto",
+                    viewStore: "Ver Loja",
+                    tabProducts: "Infoprodutos & Arquivos",
+                    tabOrders: "Vendas & Entregas",
+                    kpiActive: "Infoprodutos Ativos",
+                    kpiFiles: "Arquivos Vinculados",
+                    kpiOrders: "Pedidos Realizados",
+                    kpiCloud: "Status da Nuvem",
+                    kpiSynced: "Sincronizado",
+                    noFile: "Nenhum arquivo anexado",
+                    testFile: "Testar Arquivo",
+                    editBtn: "Editar",
+                    emptyOrdersTitle: "Nenhuma venda registrada ainda",
+                    emptyOrdersDesc: "Quando um cliente finalizar o checkout na loja, o pedido e o envio do arquivo aparecerão aqui.",
+                    deliveredBadge: "Entregue",
+                    clientLabel: "Cliente:",
+                    viaLabel: "Via",
+                    releasedFileLabel: "Arquivo Digital Liberado:"
+                },
+                adminAuth: {
+                    title: "Acesso do Proprietário",
+                    desc: "Insira a chave de acesso administrativo para gerenciar seus infoprodutos e arquivos digitais.",
+                    pinLabel: "PIN de Acesso (Padrão:",
+                    pinError: "PIN incorreto. Tente 2026.",
+                    submitBtn: "Entrar no Painel"
+                },
+                adminForm: {
+                    createTitle: "Cadastrar Novo Infoproduto",
+                    editTitle: "Editar Infoproduto & Arquivos",
+                    categoryLabel: "Modalidade / Categoria *",
+                    weeksLabel: "Duração (Semanas) *",
+                    titlesSection: "Título do Infoproduto",
+                    titlePtLabel: "Português (PT-BR) *",
+                    titleEsLabel: "Espanhol (Padrão LATAM - opcional)",
+                    titleEnLabel: "Inglês (Opcional)",
+                    pricePtLabel: "Preço Brasil (BRL) *",
+                    priceUsdLabel: "Preço Internacional / LATAM (USD) *",
+                    descLabel: "Descrição Comercial *",
+                    imageLabel: "URL da Imagem de Capa",
+                    filesTitle: "Arquivos Digitais do Infoproduto (Entrega ao Cliente)",
+                    filesDesc: "Adicione os links diretos dos arquivos (Google Drive, PDF, Planilha Excel, Notion, Área de Vídeos) ou selecione um arquivo local.",
+                    fileNameLabel: "Nome do Arquivo Principal *",
+                    fileUrlLabel: "Link de Download / Acesso *",
+                    attachLocal: "Anexar arquivo do computador (preenche nome automaticamente)",
+                    includesLabel: "Itens incluídos (1 por linha)",
+                    cancelBtn: "Cancelar",
+                    saveBtn: "Salvar Infoproduto"
+                }
+            },
+            en: {
+                nav: {
+                    programs: "Programs",
+                    methodology: "Methodology",
+                    athletes: "Athletes",
+                    faq: "FAQ",
+                    cta: "Explore",
+                    admin: "Admin"
+                },
+                hero: {
+                    badge: "APPLIED SPORTS SCIENCE · LATAM",
+                    title: "Elevate your athletic performance with elite protocols.",
+                    subtitle: "Digital training systems, biomechanics, and conditioning blueprints engineered by specialists for athletes, footballers, and driven individuals.",
+                    ctaPrimary: "Explore Programs",
+                    ctaSecondary: "Our Methodology",
+                    stat1: "Athletes in LATAM",
+                    stat2: "Satisfaction",
+                    stat3: "Active countries",
+                    cardTitle: "Validated Protocol",
+                    cardSub: "+22% Explosive Power in 8 Weeks"
+                },
+                catalog: {
+                    eyebrow: "OFFICIAL CATALOG",
+                    title: "High-Performance Programs",
+                    subtitle: "Select your discipline for instant access to periodized training plans, HD video libraries, and progress trackers.",
+                    viewDetails: "View details",
+                    buyNow: "Get Access",
+                    weeks: "weeks",
+                    level: "Level"
+                },
+                cat: {
+                    all: "All Programs",
+                    strength: "Strength & Hypertrophy",
+                    running: "Running & Speed",
+                    football: "Football Performance",
+                    endurance: "Endurance & Conditioning"
+                },
+                benefits: {
+                    eyebrow: "WHY COACH PRO",
+                    title: "Sports engineering built for your training",
+                    subtitle: "Zero guesswork. Every digital program combines exercise physiology, modern periodization, and actionable tools.",
+                    b1Title: "Evidence-Based",
+                    b1Desc: "Loads, volumes, and rest intervals calibrated using current peer-reviewed sports science.",
+                    b2Title: "Instant 24/7 Access",
+                    b2Desc: "Immediate download on any device. Take your structured sessions and HD tutorials straight to the gym or pitch.",
+                    b3Title: "Metrics & Tracking",
+                    b3Desc: "Includes automated spreadsheets for load management, pace calculation, and weekly progression.",
+                    b4Title: "15-Day Full Guarantee",
+                    b4Desc: "Try any system risk-free. If it doesn't exceed your technical expectations, get a 100% refund."
+                },
+                testimonials: {
+                    eyebrow: "LATAM COMMUNITY",
+                    title: "Proven results across the region",
+                    rating: "4.9/5 based on +2,400 verified reviews"
+                },
+                faq: {
+                    eyebrow: "SUPPORT & QUESTIONS",
+                    title: "Frequently Asked Questions"
+                },
+                detail: {
+                    back: "Back to catalog",
+                    includes: "What's included in this digital program:",
+                    guarantee: "15-day unconditional money-back guarantee",
+                    instant: "Instant digital delivery via email & member portal",
+                    cta: "Enroll Now",
+                    modulesTitle: "Program Curriculum"
+                },
+                checkout: {
+                    header: "COACH PRO Secure Checkout",
+                    summary: "Order Summary",
+                    nameLabel: "Full name",
+                    namePlaceholder: "e.g. Alex Rivera",
+                    emailLabel: "Email address (instant access sent here)",
+                    emailPlaceholder: "alex@example.com",
+                    countryLabel: "Region / Payment Method",
+                    payBtn: "Complete Order & Access",
+                    processing: "Processing secure enrollment...",
+                    successTitle: "Access Unlocked!",
+                    successMsg: "We've sent your login credentials and instant download links to your inbox.",
+                    closeBtn: "Return to store",
+                    secureNote: "256-bit SSL encrypted transaction."
+                },
+                footer: {
+                    desc: "Leading digital sports performance and education platform in Latin America. Turning movement science into athletic results.",
+                    secure: "100% Encrypted Payments · International Cards",
+                    col1: "Disciplines",
+                    col2: "Athlete Support",
+                    regions: "Mexico · Colombia · Brazil · Argentina · Chile · Peru",
+                    rights: "All rights reserved.",
+                    terms: "Terms of Use",
+                    privacy: "Privacy Policy",
+                    guarantee: "Refund Policy"
+                },
+                admin: {
+                    badge: "COACH PRO STUDIO · DIGITAL PRODUCTS CMS",
+                    title: "Admin Dashboard",
+                    subtitle: "Create programs, attach digital files (PDFs, spreadsheets, videos), and track your cloud sales in real time.",
+                    newProduct: "New Digital Product",
+                    viewStore: "View Store",
+                    tabProducts: "Products & Files",
+                    tabOrders: "Sales & Deliveries",
+                    kpiActive: "Active Products",
+                    kpiFiles: "Linked Files",
+                    kpiOrders: "Completed Orders",
+                    kpiCloud: "Cloud Status",
+                    kpiSynced: "Synced",
+                    noFile: "No file attached",
+                    testFile: "Test File",
+                    editBtn: "Edit",
+                    emptyOrdersTitle: "No sales recorded yet",
+                    emptyOrdersDesc: "Once a customer completes checkout in the store, the order and file delivery will appear here.",
+                    deliveredBadge: "Delivered",
+                    clientLabel: "Customer:",
+                    viaLabel: "Via",
+                    releasedFileLabel: "Unlocked Digital File:"
+                },
+                adminAuth: {
+                    title: "Owner Access",
+                    desc: "Enter your administrative access PIN to manage your digital products and downloadable files.",
+                    pinLabel: "Access PIN (Default:",
+                    pinError: "Incorrect PIN. Try 2026.",
+                    submitBtn: "Enter Dashboard"
+                },
+                adminForm: {
+                    createTitle: "Create New Digital Product",
+                    editTitle: "Edit Product & Digital Files",
+                    categoryLabel: "Discipline / Category *",
+                    weeksLabel: "Duration (Weeks) *",
+                    titlesSection: "Product Title",
+                    titlePtLabel: "Portuguese (PT-BR) *",
+                    titleEsLabel: "Spanish (LATAM - optional)",
+                    titleEnLabel: "English (Optional)",
+                    pricePtLabel: "Brazil Price (BRL) *",
+                    priceUsdLabel: "International / LATAM Price (USD) *",
+                    descLabel: "Sales Description *",
+                    imageLabel: "Cover Image URL",
+                    filesTitle: "Deliverable Digital Files (Sent to Customer)",
+                    filesDesc: "Add direct file links (Google Drive, PDF, Excel Sheet, Notion, Video Portal) or select a local file.",
+                    fileNameLabel: "Primary File Name *",
+                    fileUrlLabel: "Download / Access URL *",
+                    attachLocal: "Attach file from computer (auto-fills file name)",
+                    includesLabel: "Included items (1 per line)",
+                    cancelBtn: "Cancel",
+                    saveBtn: "Save Product"
+                }
+            }
+        };
+
+        /**
+         * DEFAULT INITIAL PRODUCTS CATALOG DATA
+         */
+        const DEFAULT_PRODUCTS = [
+            {
+                id: "hypertrophy-pro",
+                category: "strength",
+                weeks: 12,
+                image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&w=900&q=80",
+                fileName: "CoachPro_Arquitetura_Forca_12Sem.pdf",
+                fileUrl: "https://coachpro.sport/downloads/arquitetura-forca-pro.pdf",
+                prices: {
+                    es: "$49 USD",
+                    pt: "R$ 197",
+                    en: "$49 USD"
+                },
+                badge: {
+                    es: "Bestseller",
+                    pt: "Mais Vendido",
+                    en: "Bestseller"
+                },
+                level: {
+                    es: "Intermedio / Avanzado",
+                    pt: "Intermediário / Avançado",
+                    en: "Intermediate / Advanced"
+                },
+                title: {
+                    es: "Arquitectura de Fuerza e Hipertrofia",
+                    pt: "Arquitetura de Força e Hipertrofia",
+                    en: "Strength & Hypertrophy Architecture"
+                },
+                shortDesc: {
+                    es: "Periodización ondulante de 12 semanas para maximizar masa muscular densa y fuerza estructural sin estancamientos.",
+                    pt: "Periodização ondulatória de 12 semanas para maximizar hipertrofia miofibrilar e força bruta sem platôs.",
+                    en: "12-week undulating periodization system engineered to maximize lean muscle mass and structural strength."
+                },
+                fullDesc: {
+                    es: "Un sistema integral de musculación diseñado bajo principios de tensión mecánica y sobrecarga progresiva medible. Ideal para atletas que desean transformar su composición corporal manteniendo agilidad y salud articular.",
+                    pt: "Um sistema completo de musculação estruturado sob princípios de tensão mecânica e sobrecarga progressiva mensurável. Ideal para quem busca estética atlética, densidade muscular e saúde articular.",
+                    en: "A comprehensive strength blueprint built on mechanical tension and measurable progressive overload. Designed for athletes seeking dense muscularity without sacrificing athleticism."
+                },
+                includes: {
+                    es: [
+                        "Planificación de 12 semanas en PDF interactivo + App",
+                        "Biblioteca privada con +65 videos biomecánicos en 4K",
+                        "Calculadora automática de RM y progresión de cargas",
+                        "Guía de nutrición peri-entrenamiento para hipertrofia"
+                    ],
+                    pt: [
+                        "Planilha inteligente de 12 semanas + Guia PDF interativo",
+                        "Biblioteca privada com +65 vídeos técnicos de execução",
+                        "Calculadora automática de cargas (1RM) e volume semanal",
+                        "Protocolo nutricional peri-treino para recuperação acelerada"
+                    ],
+                    en: [
+                        "12-week interactive training log + mobile-ready PDF",
+                        "Private library with 65+ biomechanical 4K exercise demos",
+                        "Automated 1RM and weekly volume progression sheet",
+                        "Peri-workout nutrition blueprint for optimal recovery"
+                    ]
+                },
+                modules: {
+                    es: ["Fase 1: Adaptación Anatómica y Control Motor (Semanas 1-4)", "Fase 2: Sobrecarga Metabólica y Densidad (Semanas 5-8)", "Fase 3: Pico de Fuerza Neural e Hipertrofia Máxima (Semanas 9-12)"],
+                    pt: ["Fase 1: Adaptação Anatômica e Controle Motor (Semanas 1-4)", "Fase 2: Sobrecarga Metabólica e Densidade (Semanas 5-8)", "Fase 3: Pico de Força Neural e Hipertrofia Máxima (Semanas 9-12)"],
+                    en: ["Phase 1: Anatomical Adaptation & Motor Control (Weeks 1-4)", "Phase 2: Metabolic Overload & Density (Weeks 5-8)", "Phase 3: Neural Strength & Peak Hypertrophy (Weeks 9-12)"]
+                }
+            },
+            {
+                id: "football-explosive",
+                category: "football",
+                weeks: 8,
+                image: "https://images.unsplash.com/photo-1579952363873-27f3bade9f55?auto=format&fit=crop&w=900&q=80",
+                prices: {
+                    es: "$59 USD",
+                    pt: "R$ 227",
+                    en: "$59 USD"
+                },
+                badge: {
+                    es: "Élite Fútbol",
+                    pt: "Elite Futebol",
+                    en: "Pro Football"
+                },
+                level: {
+                    es: "Todos los niveles",
+                    pt: "Todos os níveis",
+                    en: "All levels"
+                },
+                title: {
+                    es: "Fútbol Explosivo: Potencia y Cambio de Ritmo",
+                    pt: "Futebol Explosivo: Potência e Mudança de Direção",
+                    en: "Explosive Football: Acceleration & Agility"
+                },
+                shortDesc: {
+                    es: "Desarrolla aceleración en los primeros 10 metros, agilidad reactiva y resistencia intermitente de alta intensidad.",
+                    pt: "Desenvolva arranque nos primeiros 10 metros, agilidade reativa e resistência intermitente para dominar os 90 minutos.",
+                    en: "Build lethal 10-meter acceleration, reactive agility, and high-intensity intermittent stamina for 90-minute dominance."
+                },
+                fullDesc: {
+                    es: "Diseñado por preparadores físicos de fútbol profesional en Sudamérica. Combina pliometría específica de campo, prevención de lesiones de isquiotibiales/LCA y acondicionamiento metabólico.",
+                    pt: "Desenvolvido por preparadores físicos do futebol sul-americano. Combina pliometria específica de campo, blindagem muscular (posterior/LCA) e condicionamento metabólico.",
+                    en: "Created by South American pro football conditioning coaches. Combines pitch-specific plyometrics, hamstring/ACL injury prevention, and match-realistic metabolic conditioning."
+                },
+                includes: {
+                    es: [
+                        "Microciclos adaptables a temporada o pretemporada",
+                        "Rutinas de prevención de lesiones (Protocolo FIFA 11+ avanzado)",
+                        "Sesiones de velocidad y agilidad con y sin balón",
+                        "Plan de recuperación post-partido en 24 horas"
+                    ],
+                    pt: [
+                        "Microciclos adaptáveis para pré-temporada ou calendário de jogos",
+                        "Protocolo de blindagem articular e prevenção de estiramentos",
+                        "Treinos de velocidade e mudança de direção com e sem bola",
+                        "Guia de recuperação acelerada pós-jogo em 24 horas"
+                    ],
+                    en: [
+                        "Adaptable microcycles for pre-season or in-season schedules",
+                        "Hamstring & ACL injury-prevention strength routines",
+                        "Speed and agility drills with and without the ball",
+                        "24-hour post-match recovery protocol"
+                    ]
+                },
+                modules: {
+                    es: ["Bloque 1: Fuerza Reactiva y Estabilidad Unilateral", "Bloque 2: Aceleración Lineal y Frenado Excéntrico", "Bloque 3: Capacidad de Repetición de Sprints (RSA)"],
+                    pt: ["Bloco 1: Força Reativa e Estabilidade Unilateral", "Bloco 2: Aceleração Linear e Frenagem Excêntrica", "Bloco 3: Capacidade de Repetição de Sprints (RSA)"],
+                    en: ["Block 1: Reactive Strength & Unilateral Stability", "Block 2: Linear Acceleration & Eccentric Braking", "Block 3: Repeated Sprint Ability (RSA)"]
+                }
+            },
+            {
+                id: "running-10k-21k",
+                category: "running",
+                weeks: 10,
+                image: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?auto=format&fit=crop&w=900&q=80",
+                prices: {
+                    es: "$44 USD",
+                    pt: "R$ 179",
+                    en: "$44 USD"
+                },
+                badge: {
+                    es: "Nuevo 2026",
+                    pt: "Novo 2026",
+                    en: "New 2026"
+                },
+                level: {
+                    es: "Principiante a Avanzado",
+                    pt: "Iniciante ao Avançado",
+                    en: "Beginner to Advanced"
+                },
+                title: {
+                    es: "Running Científico: Mejora tu Pace en 10K y 21K",
+                    pt: "Corrida Científica: Baixe seu Pace nos 10K e 21K",
+                    en: "Scientific Running: 10K & Half-Marathon Pace"
+                },
+                shortDesc: {
+                    es: "Entrenamiento polarizado por zonas de frecuencia cardíaca y técnica de zancada para correr más rápido con menos fatiga.",
+                    pt: "Treinamento polarizado por zonas de frequência cardíaca e biomecânica de passada para correr mais rápido sem lesões.",
+                    en: "Polarized heart-rate zone training and stride mechanics to shave minutes off your PR without overtraining."
+                },
+                fullDesc: {
+                    es: "Deja de acumular kilómetros vacíos. Aplica el método 80/20 utilizado por fondistas de élite, complementado con fuerza específica para corredores y estrategia de hidratación en carrera.",
+                    pt: "Pare de acumular quilômetros sem direção. Aplique o método polarizado 80/20 usado por fundistas de elite, aliado ao fortalecimento específico para corredores.",
+                    en: "Stop logging junk miles. Apply the 80/20 polarized method used by elite distance runners, paired with runner-specific strength work and race-day pacing strategy."
+                },
+                includes: {
+                    es: [
+                        "Planes diferenciados para 10K y Media Maratón (21K)",
+                        "Calculadora de zonas de ritmo (Pace) y frecuencia cardíaca",
+                        "Rutina de 2 días/semana de fuerza preventiva para corredores",
+                        "Estrategia de carga de carbohidratos y geles en competencia"
+                    ],
+                    pt: [
+                        "Planilhas exclusivas para 10K e Meia Maratona (21K)",
+                        "Calculadora automática de zonas de pace e frequência cardíaca",
+                        "Treino de força preventiva (2x/semana) para joelhos e tornozelos",
+                        "Estratégia de suplementação e gel de carboidrato para prova"
+                    ],
+                    en: [
+                        "Dedicated training tracks for 10K and Half-Marathon (21K)",
+                        "Automated pace and heart-rate zone calculator",
+                        "2x/week injury-prevention strength routine for runners",
+                        "Race-day fueling and hydration blueprint"
+                    ]
+                },
+                modules: {
+                    es: ["Módulo 1: Base Aeróbica y Economía de Carrera", "Módulo 2: Umbral de Lactato y Series de Velocidad", "Módulo 3: Tapering y Estrategia de Competencia"],
+                    pt: ["Módulo 1: Base Aeróbica e Economia de Corrida", "Módulo 2: Limiar de Lactato e Treinos Intervalados", "Módulo 3: Polimento (Tapering) e Estratégia de Prova"],
+                    en: ["Module 1: Aerobic Base & Running Economy", "Module 2: Lactate Threshold & Interval Speed", "Module 3: Tapering & Race-Day Execution"]
+                }
+            },
+            {
+                id: "hybrid-endurance",
+                category: "endurance",
+                weeks: 8,
+                image: "https://images.unsplash.com/photo-1517963879433-6ad2b056d712?auto=format&fit=crop&w=900&q=80",
+                prices: {
+                    es: "$54 USD",
+                    pt: "R$ 215",
+                    en: "$54 USD"
+                },
+                badge: {
+                    es: "Atleta Híbrido",
+                    pt: "Atleta Híbrido",
+                    en: "Hybrid Athlete"
+                },
+                level: {
+                    es: "Intermedio",
+                    pt: "Intermediário",
+                    en: "Intermediate"
+                },
+                title: {
+                    es: "Motor Híbrido: VO2 Máx y Resistencia Total",
+                    pt: "Motor Híbrido: VO2 Máx e Resistência Total",
+                    en: "Hybrid Engine: VO2 Max & Total Conditioning"
+                },
+                shortDesc: {
+                    es: "Combina fuerza funcional y acondicionamiento metabólico de alta capacidad sin sacrificar masa muscular.",
+                    pt: "Combine força funcional e condicionamento metabólico extremo sem perder massa muscular.",
+                    en: "Merge functional strength and high-output metabolic conditioning without sacrificing hard-earned muscle."
+                },
+                fullDesc: {
+                    es: "El protocolo definitivo para atletas híbridos, competidores de carreras funcionales (tipo HYROX) y deportistas que exigen un motor cardiovascular incansable.",
+                    pt: "O protocolo definitivo para atletas híbridos, competidores de provas funcionais (estilo HYROX) e esportistas que exigem fôlego incansável.",
+                    en: "The ultimate blueprint for hybrid athletes, functional fitness racers (HYROX style), and competitors demanding an unstoppable cardiovascular engine."
+                },
+                includes: {
+                    es: [
+                        "40 sesiones estructuradas de acondicionamiento híbrido",
+                        "Test inicial y final de VO2 Máx y umbral anaeróbico",
+                        "Guía de transiciones eficientes bajo fatiga extrema",
+                        "Protocolos de movilidad torácica y recuperación activa"
+                    ],
+                    pt: [
+                        "40 sessões estruturadas de condicionamento híbrido",
+                        "Testes de avaliação de VO2 Máx e limiar anaeróbico",
+                        "Estratégias de ritmo e transição sob fadiga elevada",
+                        "Protocolos de mobilidade e recuperação ativa"
+                    ],
+                    en: [
+                        "40 structured hybrid conditioning sessions",
+                        "Baseline and post-program VO2 Max benchmark tests",
+                        "Pacing and transition strategies under high fatigue",
+                        "Thoracic mobility and active recovery protocols"
+                    ]
+                },
+                modules: {
+                    es: ["Fase 1: Capacidad Aeróbica Estructural", "Fase 2: Tolerancia al Lactato y Potencia", "Fase 3: Simulación Competitiva Híbrida"],
+                    pt: ["Fase 1: Capacidade Aeróbica Estrutural", "Fase 2: Tolerância ao Lactato e Potência", "Fase 3: Simulação Competitiva Híbrida"],
+                    en: ["Phase 1: Structural Aerobic Capacity", "Phase 2: Lactate Tolerance & Power Output", "Phase 3: Hybrid Race Simulation"]
+                }
+            },
+            {
+                id: "sprint-biomechanics",
+                category: "running",
+                weeks: 6,
+                image: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?auto=format&fit=crop&w=900&q=80",
+                prices: {
+                    es: "$39 USD",
+                    pt: "R$ 159",
+                    en: "$39 USD"
+                },
+                badge: {
+                    es: "Velocidad Pura",
+                    pt: "Velocidade Pura",
+                    en: "Pure Speed"
+                },
+                level: {
+                    es: "Todos los niveles",
+                    pt: "Todos os níveis",
+                    en: "All levels"
+                },
+                title: {
+                    es: "Biomecánica del Sprint y Velocidad Máxima",
+                    pt: "Biomecânica do Sprint e Velocidade Máxima",
+                    en: "Sprint Biomechanics & Top-End Speed"
+                },
+                shortDesc: {
+                    es: "Optimiza tu mecánica de carrera, aplicación de fuerza horizontal y frecuencia de zancada en 6 semanas.",
+                    pt: "Otimize sua mecânica de corrida, aplicação de força horizontal e frequência de passada em 6 semanas.",
+                    en: "Optimize your sprint mechanics, horizontal force production, and stride frequency in just 6 weeks."
+                },
+                fullDesc: {
+                    es: "Aplicable a velocistas, futbolistas, jugadores de rugby y tenis. Aprende a proyectar tu centro de gravedad y reducir el tiempo de contacto con el suelo.",
+                    pt: "Aplicável a velocistas, jogadores de futebol, rugby e tênis. Aprenda a projetar seu centro de gravidade e reduzir o tempo de contato com o solo.",
+                    en: "Built for sprinters, footballers, rugby, and court athletes. Learn to project your center of mass and minimize ground contact time."
+                },
+                includes: {
+                    es: [
+                        "Drills técnicos de pista paso a paso en video HD",
+                        "Rutinas de pliometría de bajo y alto impacto",
+                        "Programación de 3 sesiones semanales de 45 minutos",
+                        "Checklist de análisis biomecánico en cámara lenta"
+                    ],
+                    pt: [
+                        "Educativos técnicos de pista passo a passo em vídeo HD",
+                        "Rotinas de pliometria de baixo e alto impacto",
+                        "Programação de 3 sessões semanais de 45 minutos",
+                        "Checklist de autoanálise biomecânica em câmera lenta"
+                    ],
+                    en: [
+                        "Step-by-step track drills in HD video",
+                        "Low- and high-impact plyometric progressions",
+                        "3x/week 45-minute speed training schedule",
+                        "Slow-motion biomechanics self-audit checklist"
+                    ]
+                },
+                modules: {
+                    es: ["Semana 1-2: Postura, Proyección y Mecánica de Brazos", "Semana 3-4: Fuerza Horizontal y Aceleración", "Semana 5-6: Velocidad Máxima y Elasticidad Tendinosa"],
+                    pt: ["Semana 1-2: Postura, Projeção e Mecânica de Braços", "Semana 3-4: Força Horizontal e Aceleração", "Semana 5-6: Velocidade Máxima e Elasticidade Tendínea"],
+                    en: ["Week 1-2: Posture, Projection & Arm Mechanics", "Week 3-4: Horizontal Force & Acceleration", "Week 5-6: Max Velocity & Tendon Elasticity"]
+                }
+            },
+            {
+                id: "athletic-core-mobility",
+                category: "strength",
+                weeks: 6,
+                image: "https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?auto=format&fit=crop&w=900&q=80",
+                prices: {
+                    es: "$35 USD",
+                    pt: "R$ 147",
+                    en: "$35 USD"
+                },
+                badge: {
+                    es: "Esencial",
+                    pt: "Essencial",
+                    en: "Essential"
+                },
+                level: {
+                    es: "Todos los niveles",
+                    pt: "Todos os níveis",
+                    en: "All levels"
+                },
+                title: {
+                    es: "Blindaje Articular, Core y Potencia Rotacional",
+                    pt: "Blindagem Articular, Core e Potência Rotacional",
+                    en: "Joint Armor, Core & Rotational Power"
+                },
+                shortDesc: {
+                    es: "Construye un núcleo anti-rotacional de acero y recupera movilidad funcional en cadera, tobillo y columna.",
+                    pt: "Construa um core anti-rotacional blindado e recupere a mobilidade funcional de quadril, tornozelo e coluna.",
+                    en: "Build an anti-rotational core of steel and restore functional mobility across hips, ankles, and thoracic spine."
+                },
+                fullDesc: {
+                    es: "El complemento indispensable para cualquier disciplina. Mejora la transferencia de fuerza entre tren inferior y superior mientras blindas tu zona lumbar y hombros.",
+                    pt: "O complemento indispensável para qualquer modalidade. Melhore a transferência de força entre membros inferiores e superiores protegendo lombar e ombros.",
+                    en: "The essential companion for any sport. Improve force transfer between lower and upper body while bulletproofing your lower back and shoulders."
+                },
+                includes: {
+                    es: [
+                        "Rutinas diarias de movilidad de 15 minutos",
+                        "Progresiones de fuerza anti-rotacional y estabilidad",
+                        "Evaluación inicial de rangos de movimiento (ROM)",
+                        "Acceso vitalicio y actualizaciones gratuitas"
+                    ],
+                    pt: [
+                        "Rotinas diárias de mobilidade de 15 minutos",
+                        "Progressões de força anti-rotacional e estabilidade",
+                        "Autoavaliação inicial de amplitude de movimento (ADM)",
+                        "Acesso vitalício e atualizações gratuitas"
+                    ],
+                    en: [
+                        "15-minute daily mobility flows",
+                        "Anti-rotational core strength progressions",
+                        "Baseline Range-of-Motion (ROM) self-assessment",
+                        "Lifetime access with free updates"
+                    ]
+                },
+                modules: {
+                    es: ["Bloque 1: Descompresión y Movilidad de Cadera/Tobillo", "Bloque 2: Estabilidad Lumbopélvica y Anti-Extensión", "Bloque 3: Potencia Rotacional Atlética"],
+                    pt: ["Bloco 1: Descompressão e Mobilidade de Quadril/Tornozelo", "Bloco 2: Estabilidade Lombopélvica e Anti-Extensão", "Bloco 3: Potência Rotacional Atlética"],
+                    en: ["Block 1: Hip & Ankle Decompression Mobility", "Block 2: Lumbopelvic Stability & Anti-Extension", "Block 3: Athletic Rotational Power"]
+                }
+            }
+        ];
+
+        /**
+         * TESTIMONIALS DATA (Culturally localized per language)
+         */
+        const TESTIMONIALS = {
+            es: [
+                {
+                    name: "Carlos Mendoza",
+                    role: "Mediocampista Semi-Pro · Bogotá, Colombia",
+                    quote: "Con el programa de Fútbol Explosivo bajé 0.25s en mi test de 20 metros y llego al minuto 85 con piernas frescas. La estructura es digna de un club de primera división.",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                },
+                {
+                    name: "Valeria Salgado",
+                    role: "Corredora de Fondo · Ciudad de México",
+                    quote: "Llevaba dos años estancada en 48 minutos en 10K. Aplicando el entrenamiento polarizado de COACH PRO logré 43:15 sin ninguna molestia en mis rodillas.",
+                    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+                },
+                {
+                    name: "Ignacio Ferreyra",
+                    role: "Preparador Físico & Atleta · Buenos Aires, Argentina",
+                    quote: "La claridad biomecánica de las guías de fuerza es impecable. Uso sus hojas de progresión tanto para mi entrenamiento personal como de referencia profesional.",
+                    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+                }
+            ],
+            pt: [
+                {
+                    name: "Rafael Costa",
+                    role: "Atleta Amador de Futebol · São Paulo, Brasil",
+                    quote: "O protocolo de Futebol Explosivo mudou meu arranque nos primeiros metros. Em 6 semanas senti uma diferença absurda na mudança de direção e resistência no segundo tempo.",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                },
+                {
+                    name: "Camila Nogueira",
+                    role: "Maratonista · Curitiba, Brasil",
+                    quote: "Eu treinava forte todos os dias e vivia lesionada. Com a planilha polarizada da COACH PRO baixei meu tempo nos 21K em quase 7 minutos com muito menos desgaste.",
+                    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+                },
+                {
+                    name: "Thiago Tavares",
+                    role: "Praticante de Musculação · Belo Horizonte, Brasil",
+                    quote: "Planilha extremamente bem estruturada. Os vídeos técnicos corrigiram minha execução no agachamento e supino, destravando cargas que eu não subia há meses.",
+                    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+                }
+            ],
+            en: [
+                {
+                    name: "Diego Morales",
+                    role: "Hybrid Athlete · Monterrey, Mexico",
+                    quote: "Hybrid Engine took my VO2 max to another level while helping me maintain my deadlift and squat numbers. Best structured digital program I've used.",
+                    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80"
+                },
+                {
+                    name: "Sofía Restrepo",
+                    role: "10K Runner · Medellín, Colombia",
+                    quote: "The automated pace calculator and polarized structure removed all guesswork. I hit a 4-minute PR in my last 10K race feeling strong throughout.",
+                    avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80"
+                },
+                {
+                    name: "Lucas Vance",
+                    role: "Strength Coach · Santiago, Chile",
+                    quote: "Clean, science-backed, and straight to the point. The 4K exercise demos and periodization sheets are top-tier international quality.",
+                    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=200&q=80"
+                }
+            ]
+        };
+
+        /**
+         * FAQ DATA
+         */
+        const FAQS = {
+            es: [
+                {
+                    q: "¿Cómo recibo el infoproducto después de realizar el pago?",
+                    a: "Inmediatamente después de confirmar tu inscripción, recibirás un correo electrónico con tu enlace de acceso directo al portal de atletas, donde podrás descargar los PDFs interactivos, hojas de cálculo y ver los videos en alta definición."
+                },
+                {
+                    q: "¿Necesito un gimnasio equipado para seguir los programas?",
+                    a: "Depende del programa elegido. Los programas de Musculación requieren equipamiento estándar de gimnasio, mientras que los protocolos de Fútbol, Running y Movilidad están diseñados para realizarse en cancha, pista o con equipamiento mínimo."
+                },
+                {
+                    q: "¿El acceso tiene fecha de caducidad o suscripción mensual?",
+                    a: "No. Todos nuestros programas son de pago único con acceso vitalicio, incluyendo las futuras actualizaciones técnicas que realicemos al material."
+                },
+                {
+                    q: "¿Cómo funciona la garantía de 15 días?",
+                    a: "Si dentro de los primeros 15 días sientes que el programa no se adapta a tus objetivos o nivel, solo debes escribirnos a soporte@coachpro.sport y procesaremos el reembolso íntegro sin preguntas."
+                }
+            ],
+            pt: [
+                {
+                    q: "Como recebo o acesso após finalizar a compra?",
+                    a: "Imediatamente após a confirmação do pagamento (instantâneo no PIX ou Cartão), você recebe um e-mail com seu link exclusivo para acessar e baixar todas as planilhas, guias em PDF e vídeos técnicos em HD."
+                },
+                {
+                    q: "Preciso de uma academia completa para seguir os treinos?",
+                    a: "Depende da modalidade. Os programas de Musculação utilizam equipamentos padrão de academia, enquanto os protocolos de Futebol, Corrida e Mobilidade foram criados para campo, pista ou espaços com acessórios mínimos."
+                },
+                {
+                    q: "O pagamento é mensalidade ou acesso vitalício?",
+                    a: "Pagamento único! Você paga apenas uma vez e tem acesso vitalício ao programa adquirido, incluindo todas as atualizações futuras sem custo adicional."
+                },
+                {
+                    q: "Como funciona a garantia de 15 dias?",
+                    a: "Você tem 15 dias completos para testar o material. Se por qualquer motivo achar que o programa não é para você, basta enviar um e-mail para soporte@coachpro.sport e devolvemos 100% do valor."
+                }
+            ],
+            en: [
+                {
+                    q: "How do I receive my program after checkout?",
+                    a: "Immediately upon payment confirmation, you will receive an email with instant access to our athlete portal to download all interactive PDFs, spreadsheets, and stream HD instructional videos."
+                },
+                {
+                    q: "Do I need a fully equipped gym?",
+                    a: "It depends on the track. Strength & Hypertrophy programs require standard gym equipment, whereas Football, Running, and Mobility protocols are built for the pitch, track, or minimal gear."
+                },
+                {
+                    q: "Is this a recurring subscription or a one-time payment?",
+                    a: "Every program is a single one-time payment with lifetime access, including all future updates to that program."
+                },
+                {
+                    q: "How does the 15-day guarantee work?",
+                    a: "Try the program for 15 full days. If you're not completely satisfied with the quality and structure, email soporte@coachpro.sport for a prompt 100% refund."
+                }
+            ]
+        };
+
+        /**
+         * MAIN APP CONTROLLER
+         */
+        window.app = {
+            state: {
+                lang: 'es',               // Default: Español
+                activeCategory: 'all',    // Current catalog filter
+                currentProductId: null,   // If viewing single product page
+                products: [...DEFAULT_PRODUCTS],
+                orders: [],
+                isAdminAuthenticated: false,
+                adminTab: 'products'
+            },
+
+            async init() {
+                this.renderAll();
+                lucide.createIcons();
+                await this.initCloudSync();
+            },
+
+            setLanguage(lang) {
+                if (!I18N[lang]) return;
+                this.state.lang = lang;
+                document.documentElement.lang = lang;
+
+                // Update active button state in header
+                ['es', 'pt', 'en'].forEach(code => {
+                    const btn = document.getElementById(`lang-${code}`);
+                    if (!btn) return;
+                    if (code === lang) {
+                        btn.className = 'lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all duration-200 bg-brand-dark text-white shadow-xs';
+                    } else {
+                        btn.className = 'lang-btn px-2.5 py-1 rounded-full text-xs font-semibold transition-all duration-200 text-slate-600 hover:text-brand-dark';
+                    }
+                });
+
+                this.renderAll();
+
+                // If user is currently viewing a single product page, re-render it in the new language
+                if (this.state.currentProductId) {
+                    this.openProductDetail(this.state.currentProductId, false);
+                }
+
+                lucide.createIcons();
+            },
+
+            renderAll() {
+                const lang = this.state.lang;
+                const dict = I18N[lang];
+
+                // Translate all elements with data-i18n attributes
+                document.querySelectorAll('[data-i18n]').forEach(el => {
+                    const keyPath = el.getAttribute('data-i18n').split('.');
+                    let value = dict;
+                    for (const key of keyPath) {
+                        value = value ? value[key] : null;
+                    }
+                    if (typeof value === 'string') {
+                        el.textContent = value;
+                    }
+                });
+
+                this.renderCategoryFilters();
+                this.renderProductsGrid();
+                this.renderTestimonials();
+                this.renderFAQs();
+                if (this.state.isAdminAuthenticated) {
+                    this.renderAdminDashboard();
+                }
+            },
+
+            async initCloudSync() {
+                if (!auth || !db) return;
+                try {
+                    if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                        await signInWithCustomToken(auth, __initial_auth_token);
+                    } else {
+                        await signInAnonymously(auth);
+                    }
+                    onAuthStateChanged(auth, (user) => {
+                        currentUser = user;
+                        if (user) {
+                            this.subscribeToProducts();
+                            this.subscribeToOrders();
+                        }
+                    });
+                } catch (err) {
+                    console.error("Cloud sync init error:", err);
+                }
+            },
+
+            subscribeToProducts() {
+                if (!db || !currentUser) return;
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'products');
+                onSnapshot(colRef, (snapshot) => {
+                    if (snapshot.empty) {
+                        // Seed initial catalog into cloud so admin can edit/delete them immediately
+                        DEFAULT_PRODUCTS.forEach(async (prod) => {
+                            try {
+                                await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', prod.id), prod);
+                            } catch (e) {
+                                console.error("Seed error:", e);
+                            }
+                        });
+                    } else {
+                        const cloudProducts = [];
+                        snapshot.forEach((docSnap) => {
+                            cloudProducts.push({ id: docSnap.id, ...docSnap.data() });
+                        });
+                        this.state.products = cloudProducts;
+                        this.renderProductsGrid();
+                        if (this.state.currentProductId) {
+                            this.openProductDetail(this.state.currentProductId, false);
+                        }
+                        if (this.state.isAdminAuthenticated) {
+                            this.renderAdminDashboard();
+                        }
+                        lucide.createIcons();
+                    }
+                }, (error) => {
+                    console.error("Products snapshot error:", error);
+                });
+            },
+
+            subscribeToOrders() {
+                if (!db || !currentUser) return;
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'orders');
+                onSnapshot(colRef, (snapshot) => {
+                    const cloudOrders = [];
+                    snapshot.forEach((docSnap) => {
+                        cloudOrders.push({ id: docSnap.id, ...docSnap.data() });
+                    });
+                    cloudOrders.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+                    this.state.orders = cloudOrders;
+                    if (this.state.isAdminAuthenticated) {
+                        this.renderAdminDashboard();
+                        lucide.createIcons();
+                    }
+                }, (error) => {
+                    console.error("Orders snapshot error:", error);
+                });
+            },
+
+            renderCategoryFilters() {
+                const dict = I18N[this.state.lang].cat;
+                const categories = [
+                    { id: 'all', label: dict.all, icon: 'layout-grid' },
+                    { id: 'strength', label: dict.strength, icon: 'dumbbell' },
+                    { id: 'running', label: dict.running, icon: 'timer' },
+                    { id: 'football', label: dict.football, icon: 'trophy' },
+                    { id: 'endurance', label: dict.endurance, icon: 'flame' }
+                ];
+
+                const container = document.getElementById('category-filters');
+                container.innerHTML = categories.map(cat => {
+                    const isActive = this.state.activeCategory === cat.id;
+                    return `
+                        <button 
+                            onclick="app.setCategory('${cat.id}')"
+                            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold whitespace-nowrap transition-all duration-200 ${
+                                isActive 
+                                ? 'bg-brand-dark text-white shadow-md' 
+                                : 'bg-white text-slate-600 border border-slate-200/90 hover:border-brand-dark/40 hover:text-brand-dark'
+                            }"
+                        >
+                            <i data-lucide="${cat.icon}" class="w-4 h-4 ${isActive ? 'text-brand-mint' : 'text-emerald-600'}"></i>
+                            <span>${cat.label}</span>
+                        </button>
+                    `;
+                }).join('');
+            },
+
+            setCategory(categoryId) {
+                this.state.activeCategory = categoryId;
+                this.renderCategoryFilters();
+                this.renderProductsGrid();
+                lucide.createIcons();
+            },
+
+            filterAndNavigate(categoryId) {
+                this.setCategory(categoryId);
+                this.navigateHome(null, 'catalog');
+            },
+
+            renderProductsGrid() {
+                const lang = this.state.lang;
+                const dict = I18N[lang].catalog;
+                const catDict = I18N[lang].cat;
+                const grid = document.getElementById('products-grid');
+
+                const filtered = this.state.activeCategory === 'all'
+                    ? this.state.products
+                    : this.state.products.filter(p => p.category === this.state.activeCategory);
+
+                grid.innerHTML = filtered.map(product => `
+                    <article class="group bg-white rounded-3xl border border-slate-200/80 overflow-hidden shadow-card hover:shadow-soft hover:border-emerald-200 transition-all duration-300 flex flex-col">
+                        
+                        <!-- Card Image Header -->
+                        <div onclick="app.openProductDetail('${product.id}')" class="relative h-56 img-zoom-container cursor-pointer bg-slate-100">
+                            <img 
+                                src="${product.image}" 
+                                alt="${product.title[lang] || product.title.pt}" 
+                                onerror="this.src='https://placehold.co/800x500/063729/E8F7EE?text=COACH+PRO'"
+                                class="w-full h-full object-cover"
+                            >
+                            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/50 via-transparent to-transparent"></div>
+                            
+                            <!-- Top Badges -->
+                            <div class="absolute top-4 left-4 right-4 flex items-center justify-between">
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-white/95 text-brand-dark backdrop-blur-xs shadow-xs">
+                                    ${catDict[product.category] || product.category}
+                                </span>
+                                <span class="px-3 py-1 rounded-full text-xs font-bold bg-brand-mint text-brand-dark shadow-xs">
+                                    ${(product.badge && product.badge[lang]) || 'Pro'}
+                                </span>
+                            </div>
+
+                            <!-- Duration Pill -->
+                            <div class="absolute bottom-3 left-4 inline-flex items-center gap-1.5 text-xs font-medium text-white bg-brand-dark/80 backdrop-blur-xs px-2.5 py-1 rounded-lg">
+                                <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-mint"></i>
+                                <span>${product.weeks} ${dict.weeks}</span>
+                            </div>
+                        </div>
+
+                        <!-- Card Content -->
+                        <div class="p-6 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="text-xs font-medium text-emerald-700 mb-1.5">
+                                    ${dict.level}: ${(product.level && product.level[lang]) || 'Todos'}
+                                </div>
+                                <h3 onclick="app.openProductDetail('${product.id}')" class="font-display font-bold text-xl text-brand-dark group-hover:text-emerald-800 transition-colors cursor-pointer leading-snug">
+                                    ${product.title[lang] || product.title.pt}
+                                </h3>
+                                <p class="text-sm text-slate-600 mt-2.5 line-clamp-3 leading-relaxed">
+                                    ${product.shortDesc[lang] || product.shortDesc.pt}
+                                </p>
+                            </div>
+
+                            <!-- Card Footer: Price & Action Buttons -->
+                            <div class="pt-6 mt-6 border-t border-slate-100 flex items-center justify-between gap-3">
+                                <div>
+                                    <span class="block text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Acceso Digital</span>
+                                    <span class="font-display font-extrabold text-2xl text-brand-dark">${product.prices[lang] || product.prices.pt}</span>
+                                </div>
+                                
+                                <div class="flex items-center gap-2">
+                                    <button 
+                                        onclick="app.openProductDetail('${product.id}')" 
+                                        class="px-3.5 py-2.5 rounded-xl text-xs font-semibold text-brand-dark bg-brand-light hover:bg-emerald-200/70 transition-colors"
+                                    >
+                                        ${dict.viewDetails}
+                                    </button>
+                                    <button 
+                                        onclick="app.openCheckout('${product.id}')" 
+                                        class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold text-white bg-brand-dark hover:bg-emerald-900 transition-all shadow-sm"
+                                    >
+                                        <span>${dict.buyNow}</span>
+                                        <i data-lucide="arrow-right" class="w-3.5 h-3.5 text-brand-mint"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+            },
+
+            renderTestimonials() {
+                const list = TESTIMONIALS[this.state.lang];
+                const container = document.getElementById('testimonials-grid');
+                container.innerHTML = list.map(item => `
+                    <div class="bg-white/5 border border-white/10 rounded-3xl p-7 backdrop-blur-xs flex flex-col justify-between hover:border-brand-mint/40 transition-colors">
+                        <div>
+                            <div class="flex text-brand-mint mb-4">
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                                <i data-lucide="star" class="w-4 h-4 fill-current"></i>
+                            </div>
+                            <p class="text-slate-200 text-sm sm:text-base leading-relaxed italic">
+                                "${item.quote}"
+                            </p>
+                        </div>
+                        <div class="flex items-center gap-3.5 mt-6 pt-5 border-t border-white/10">
+                            <img 
+                                src="${item.avatar}" 
+                                alt="${item.name}" 
+                                onerror="this.src='https://placehold.co/100x100/22C55E/063729?text=AT'"
+                                class="w-11 h-11 rounded-full object-cover border-2 border-brand-mint"
+                            >
+                            <div>
+                                <p class="font-display font-bold text-sm text-white">${item.name}</p>
+                                <p class="text-xs text-emerald-300">${item.role}</p>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            renderFAQs() {
+                const list = FAQS[this.state.lang];
+                const container = document.getElementById('faq-container');
+                container.innerHTML = list.map((item, index) => `
+                    <div class="bg-white rounded-2xl border border-slate-200/80 overflow-hidden transition-all">
+                        <button 
+                            onclick="app.toggleFaq(${index})"
+                            class="w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-display font-bold text-brand-dark hover:bg-brand-light/30 transition-colors"
+                        >
+                            <span class="text-base">${item.q}</span>
+                            <i data-lucide="chevron-down" id="faq-icon-${index}" class="w-5 h-5 text-emerald-600 transition-transform duration-200 shrink-0"></i>
+                        </button>
+                        <div id="faq-answer-${index}" class="hidden px-6 pb-5 text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
+                            ${item.a}
+                        </div>
+                    </div>
+                `).join('');
+            },
+
+            toggleFaq(index) {
+                const answer = document.getElementById(`faq-answer-${index}`);
+                const icon = document.getElementById(`faq-icon-${index}`);
+                const isHidden = answer.classList.contains('hidden');
+                
+                if (isHidden) {
+                    answer.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    answer.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            },
+
+            /**
+             * SINGLE PRODUCT PAGE NAVIGATION
+             */
+            openProductDetail(productId, scrollTop = true) {
+                const product = this.state.products.find(p => p.id === productId);
+                if (!product) return;
+
+                this.state.currentProductId = productId;
+                const lang = this.state.lang;
+                const dict = I18N[lang].detail;
+                const catDict = I18N[lang].cat;
+                const catCatalog = I18N[lang].catalog;
+
+                document.getElementById('main-view').classList.add('hidden');
+                document.getElementById('admin-view').classList.add('hidden');
+                const detailView = document.getElementById('product-detail-view');
+                detailView.classList.remove('hidden');
+
+                const titleText = product.title[lang] || product.title.pt;
+                const fullDescText = (product.fullDesc && (product.fullDesc[lang] || product.fullDesc.pt)) || product.shortDesc[lang] || product.shortDesc.pt;
+                const includesList = (product.includes && (product.includes[lang] || product.includes.pt)) || [];
+                const modulesList = (product.modules && (product.modules[lang] || product.modules.pt)) || [];
+
+                const container = document.getElementById('product-detail-content');
+                container.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start animate-fade-up">
+                        
+                        <!-- Left: Visual Showcase & Curriculum -->
+                        <div class="lg:col-span-7 space-y-8">
+                            <div class="relative rounded-3xl overflow-hidden shadow-xl border border-slate-100 aspect-video bg-slate-100">
+                                <img 
+                                    src="${product.image}" 
+                                    alt="${titleText}" 
+                                    onerror="this.src='https://placehold.co/900x500/063729/E8F7EE?text=COACH+PRO'"
+                                    class="w-full h-full object-cover"
+                                >
+                                <div class="absolute top-4 left-4 flex gap-2">
+                                    <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-dark text-white">
+                                        ${catDict[product.category] || product.category}
+                                    </span>
+                                    <span class="px-3.5 py-1.5 rounded-full text-xs font-bold bg-brand-mint text-brand-dark">
+                                        ${product.weeks} ${catCatalog.weeks}
+                                    </span>
+                                </div>
+                            </div>
+
+                            <div>
+                                <h1 class="font-display font-extrabold text-3xl sm:text-4xl text-brand-dark leading-tight">
+                                    ${titleText}
+                                </h1>
+                                <p class="text-slate-600 text-base sm:text-lg mt-4 leading-relaxed">
+                                    ${fullDescText}
+                                </p>
+                            </div>
+
+                            <!-- Curriculum Modules -->
+                            ${modulesList.length ? `
+                            <div class="bg-brand-surface rounded-3xl p-6 sm:p-8 border border-slate-200/70">
+                                <h3 class="font-display font-bold text-lg text-brand-dark mb-4 flex items-center gap-2">
+                                    <i data-lucide="layers" class="w-5 h-5 text-emerald-600"></i>
+                                    <span>${dict.modulesTitle}</span>
+                                </h3>
+                                <div class="space-y-3">
+                                    ${modulesList.map((mod, i) => `
+                                        <div class="flex items-center gap-3.5 bg-white p-4 rounded-2xl border border-slate-100">
+                                            <span class="w-7 h-7 rounded-lg bg-brand-light text-brand-dark font-display font-bold text-xs flex items-center justify-center shrink-0">
+                                                0${i + 1}
+                                            </span>
+                                            <span class="text-sm font-medium text-slate-700">${mod}</span>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>` : ''}
+                        </div>
+
+                        <!-- Right: Sticky Purchase Card -->
+                        <div class="lg:col-span-5 lg:sticky lg:top-28">
+                            <div class="bg-white rounded-3xl p-7 sm:p-8 border-2 border-brand-dark/10 shadow-soft space-y-6">
+                                <div class="flex items-baseline justify-between pb-6 border-b border-slate-100">
+                                    <div>
+                                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">${(product.badge && product.badge[lang]) || 'Digital'}</span>
+                                        <p class="font-display font-extrabold text-4xl text-brand-dark mt-1">${product.prices[lang] || product.prices.pt}</p>
+                                    </div>
+                                    <span class="px-3 py-1 rounded-full bg-brand-light text-brand-dark text-xs font-semibold">
+                                        ${(product.level && product.level[lang]) || 'Todos'}
+                                    </span>
+                                </div>
+
+                                <div>
+                                    <h4 class="font-display font-bold text-sm text-brand-dark mb-3.5">${dict.includes}</h4>
+                                    <ul class="space-y-3">
+                                        ${includesList.map(item => `
+                                            <li class="flex items-start gap-2.5 text-sm text-slate-600">
+                                                <i data-lucide="check-circle-2" class="w-5 h-5 text-brand-mint shrink-0 mt-0.5"></i>
+                                                <span>${item}</span>
+                                            </li>
+                                        `).join('')}
+                                    </ul>
+                                </div>
+
+                                <button 
+                                    onclick="app.openCheckout('${product.id}')"
+                                    class="w-full py-4 px-6 rounded-2xl bg-brand-mint hover:bg-emerald-500 text-brand-dark font-display font-extrabold text-base transition-all shadow-glow flex items-center justify-center gap-2.5"
+                                >
+                                    <span>${dict.cta}</span>
+                                    <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                                </button>
+
+                                <div class="space-y-2.5 pt-2 text-xs text-slate-500">
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="zap" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                        <span>${dict.instant}</span>
+                                    </div>
+                                    <div class="flex items-center gap-2">
+                                        <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                                        <span>${dict.guarantee}</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                `;
+
+                lucide.createIcons();
+                if (scrollTop) window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            navigateHome(event, sectionId = null) {
+                if (event) event.preventDefault();
+                this.state.currentProductId = null;
+                document.getElementById('product-detail-view').classList.add('hidden');
+                document.getElementById('admin-view').classList.add('hidden');
+                document.getElementById('main-view').classList.remove('hidden');
+
+                if (sectionId) {
+                    setTimeout(() => {
+                        const target = document.getElementById(sectionId);
+                        if (target) target.scrollIntoView({ behavior: 'smooth' });
+                    }, 50);
+                } else {
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+            },
+
+            toggleMobileMenu() {
+                const menu = document.getElementById('mobile-menu');
+                menu.classList.toggle('hidden');
+            },
+
+            /**
+             * INTEGRATED CHECKOUT FLOW (Saves order to cloud & delivers digital file link)
+             */
+            openCheckout(productId) {
+                const product = this.state.products.find(p => p.id === productId);
+                if (!product) return;
+
+                const lang = this.state.lang;
+                const dict = I18N[lang].checkout;
+                const modal = document.getElementById('checkout-modal');
+                const body = document.getElementById('checkout-body');
+
+                const paymentOptions = lang === 'pt' 
+                    ? `<option value="PIX">PIX (Aprovação Imediata)</option><option value="Cartão de Crédito">Cartão de Crédito (até 12x)</option>`
+                    : lang === 'es'
+                    ? `<option value="Tarjeta Internacional">Tarjeta de Crédito / Débito Internacional</option><option value="Mercado Pago / PayPal">PayPal / Mercado Pago LATAM</option>`
+                    : `<option value="Credit Card">Credit / Debit Card (Visa, Mastercard, Amex)</option><option value="Apple Pay / PayPal">Apple Pay / PayPal</option>`;
+
+                body.innerHTML = `
+                    <form onsubmit="app.processPayment(event, '${product.id}')" class="space-y-5">
+                        <!-- Product Mini Summary -->
+                        <div class="flex items-center gap-4 p-4 rounded-2xl bg-brand-light/60 border border-emerald-200/70">
+                            <img src="${product.image}" alt="" class="w-16 h-16 rounded-xl object-cover shrink-0">
+                            <div class="flex-1 min-w-0">
+                                <p class="text-xs font-bold uppercase text-emerald-700">${dict.summary}</p>
+                                <p class="font-display font-bold text-sm text-brand-dark truncate">${product.title[lang] || product.title.pt}</p>
+                                <p class="font-display font-extrabold text-lg text-brand-dark mt-0.5">${product.prices[lang] || product.prices.pt}</p>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">${dict.nameLabel}</label>
+                            <input type="text" id="chk-customer-name" required placeholder="${dict.namePlaceholder}" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-dark">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">${dict.emailLabel}</label>
+                            <input type="email" id="chk-customer-email" required placeholder="${dict.emailPlaceholder}" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-dark">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">${dict.countryLabel}</label>
+                            <select id="chk-payment-method" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:border-brand-dark">
+                                ${paymentOptions}
+                            </select>
+                        </div>
+
+                        <button type="submit" id="checkout-submit-btn" class="w-full py-4 rounded-2xl bg-brand-dark hover:bg-emerald-950 text-white font-display font-bold text-sm transition-all shadow-lg flex items-center justify-center gap-2">
+                            <i data-lucide="lock" class="w-4 h-4 text-brand-mint"></i>
+                            <span>${dict.payBtn} · ${product.prices[lang] || product.prices.pt}</span>
+                        </button>
+
+                        <p class="text-center text-[11px] text-slate-400 flex items-center justify-center gap-1.5">
+                            <i data-lucide="shield" class="w-3.5 h-3.5 text-emerald-600"></i>
+                            <span>${dict.secureNote}</span>
+                        </p>
+                    </form>
+                `;
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                lucide.createIcons();
+            },
+
+            async processPayment(event, productId) {
+                event.preventDefault();
+                const lang = this.state.lang;
+                const dict = I18N[lang].checkout;
+                const btn = document.getElementById('checkout-submit-btn');
+                const product = this.state.products.find(p => p.id === productId);
+
+                const customerName = document.getElementById('chk-customer-name').value;
+                const customerEmail = document.getElementById('chk-customer-email').value;
+                const paymentMethod = document.getElementById('chk-payment-method').value;
+
+                btn.disabled = true;
+                btn.innerHTML = `
+                    <svg class="animate-spin h-5 w-5 text-brand-mint" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    <span>${dict.processing}</span>
+                `;
+
+                // Save order to Cloud Firestore if available
+                if (db && currentUser && product) {
+                    try {
+                        await addDoc(collection(db, 'artifacts', appId, 'public', 'data', 'orders'), {
+                            productId: product.id,
+                            productTitle: product.title.pt || product.title.es,
+                            price: product.prices[lang] || product.prices.pt,
+                            customerName,
+                            customerEmail,
+                            paymentMethod,
+                            fileName: product.fileName || 'Material_Digital_CoachPro.pdf',
+                            fileUrl: product.fileUrl || '#',
+                            createdAt: Date.now()
+                        });
+                    } catch (e) {
+                        console.error("Order save error:", e);
+                    }
+                }
+
+                const fileLinkHtml = product && product.fileUrl ? `
+                    <div class="p-4 rounded-2xl bg-brand-surface border border-emerald-200 text-left mt-3">
+                        <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">${I18N[lang].admin.releasedFileLabel}</p>
+                        <a href="${product.fileUrl}" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between gap-2 text-sm font-bold text-brand-dark hover:text-emerald-700">
+                            <span class="truncate">${product.fileName || 'Download Digital Program'}</span>
+                            <i data-lucide="external-link" class="w-4 h-4 shrink-0 text-emerald-600"></i>
+                        </a>
+                    </div>
+                ` : '';
+
+                setTimeout(() => {
+                    const body = document.getElementById('checkout-body');
+                    body.innerHTML = `
+                        <div class="text-center py-4 space-y-4 animate-fade-up">
+                            <div class="w-16 h-16 rounded-full bg-brand-light text-emerald-600 flex items-center justify-center mx-auto">
+                                <i data-lucide="check-circle-2" class="w-9 h-9"></i>
+                            </div>
+                            <h3 class="font-display font-extrabold text-2xl text-brand-dark">${dict.successTitle}</h3>
+                            <p class="text-sm text-slate-600 max-w-sm mx-auto leading-relaxed">
+                                ${dict.successMsg}
+                            </p>
+                            ${fileLinkHtml}
+                            <div class="pt-3">
+                                <button onclick="app.closeCheckout()" class="px-8 py-3.5 rounded-2xl bg-brand-dark text-white font-semibold text-sm hover:bg-emerald-950 transition-colors">
+                                    ${dict.closeBtn}
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    lucide.createIcons();
+                }, 900);
+            },
+
+            closeCheckout() {
+                const modal = document.getElementById('checkout-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            },
+
+            /**
+             * ADMIN PANEL CONTROLLER
+             */
+            openAdminAuth() {
+                if (this.state.isAdminAuthenticated) {
+                    this.openAdminDashboard();
+                    return;
+                }
+                const modal = document.getElementById('admin-auth-modal');
+                document.getElementById('admin-pin-input').value = '';
+                document.getElementById('admin-pin-error').classList.add('hidden');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                lucide.createIcons();
+            },
+
+            closeAdminAuth() {
+                const modal = document.getElementById('admin-auth-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            },
+
+            verifyAdminPin(event) {
+                event.preventDefault();
+                const pin = document.getElementById('admin-pin-input').value.trim();
+                if (pin === '2026') {
+                    this.state.isAdminAuthenticated = true;
+                    this.closeAdminAuth();
+                    this.openAdminDashboard();
+                } else {
+                    document.getElementById('admin-pin-error').classList.remove('hidden');
+                }
+            },
+
+            openAdminDashboard() {
+                this.state.currentProductId = null;
+                document.getElementById('main-view').classList.add('hidden');
+                document.getElementById('product-detail-view').classList.add('hidden');
+                document.getElementById('admin-view').classList.remove('hidden');
+                this.renderAdminDashboard();
+                lucide.createIcons();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            },
+
+            setAdminTab(tab) {
+                this.state.adminTab = tab;
+                const tabProd = document.getElementById('admin-tab-products');
+                const tabOrd = document.getElementById('admin-tab-orders');
+                const panelProd = document.getElementById('admin-panel-products');
+                const panelOrd = document.getElementById('admin-panel-orders');
+
+                if (tab === 'products') {
+                    tabProd.classList.add('border-brand-dark', 'text-brand-dark');
+                    tabProd.classList.remove('border-transparent', 'text-slate-500');
+                    tabOrd.classList.remove('border-brand-dark', 'text-brand-dark');
+                    tabOrd.classList.add('border-transparent', 'text-slate-500');
+                    panelProd.classList.remove('hidden');
+                    panelOrd.classList.add('hidden');
+                } else {
+                    tabOrd.classList.add('border-brand-dark', 'text-brand-dark');
+                    tabOrd.classList.remove('border-transparent', 'text-slate-500');
+                    tabProd.classList.remove('border-brand-dark', 'text-brand-dark');
+                    tabProd.classList.add('border-transparent', 'text-slate-500');
+                    panelOrd.classList.remove('hidden');
+                    panelProd.classList.add('hidden');
+                }
+            },
+
+            renderAdminDashboard() {
+                const lang = this.state.lang;
+                const adm = I18N[lang].admin;
+                const catNames = I18N[lang].cat;
+
+                const totalProducts = this.state.products.length;
+                const totalOrders = this.state.orders.length;
+                const filesAttached = this.state.products.filter(p => p.fileUrl).length;
+
+                document.getElementById('admin-metrics').innerHTML = `
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">${adm.kpiActive}</span>
+                        <p class="font-display font-extrabold text-3xl text-brand-dark mt-2">${totalProducts}</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">${adm.kpiFiles}</span>
+                        <p class="font-display font-extrabold text-3xl text-emerald-600 mt-2">${filesAttached} / ${totalProducts}</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">${adm.kpiOrders}</span>
+                        <p class="font-display font-extrabold text-3xl text-brand-dark mt-2">${totalOrders}</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-3xl border border-slate-200/80 shadow-card">
+                        <span class="text-xs font-bold uppercase tracking-wider text-slate-400">${adm.kpiCloud}</span>
+                        <p class="font-display font-bold text-base text-emerald-700 mt-3 flex items-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-brand-mint animate-pulse"></span>
+                            <span>${adm.kpiSynced}</span>
+                        </p>
+                    </div>
+                `;
+
+                // Render Products List
+                const prodContainer = document.getElementById('admin-panel-products');
+                prodContainer.innerHTML = this.state.products.map(p => `
+                    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+                        <div class="flex items-center gap-4 min-w-0">
+                            <img src="${p.image}" alt="" onerror="this.src='https://placehold.co/200x200/063729/E8F7EE?text=PRO'" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-100">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-2 mb-1">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-light text-brand-dark">${catNames[p.category] || p.category}</span>
+                                    <span class="text-xs font-bold text-brand-dark">${p.prices.pt} · ${p.prices.es}</span>
+                                </div>
+                                <h3 class="font-display font-bold text-base text-brand-dark truncate">${p.title[lang] || p.title.pt || p.title.es}</h3>
+                                <div class="flex items-center gap-1.5 text-xs text-emerald-700 mt-1">
+                                    <i data-lucide="file-text" class="w-3.5 h-3.5 shrink-0"></i>
+                                    <span class="truncate font-medium">${p.fileName || adm.noFile}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-2 shrink-0">
+                            ${p.fileUrl ? `
+                                <a href="${p.fileUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-brand-surface border border-slate-200 text-slate-700 hover:bg-brand-light transition-colors inline-flex items-center gap-1.5">
+                                    <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                                    <span>${adm.testFile}</span>
+                                </a>
+                            ` : ''}
+                            <button onclick="app.openProductFormModal('${p.id}')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-brand-light text-brand-dark hover:bg-emerald-200/70 transition-colors inline-flex items-center gap-1.5">
+                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
+                                <span>${adm.editBtn}</span>
+                            </button>
+                            <button onclick="app.deleteAdminProduct('${p.id}')" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-50 text-rose-600 hover:bg-rose-100 transition-colors inline-flex items-center gap-1">
+                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                // Render Orders List
+                const ordersContainer = document.getElementById('admin-panel-orders');
+                if (this.state.orders.length === 0) {
+                    ordersContainer.innerHTML = `
+                        <div class="bg-white rounded-3xl p-12 text-center border border-slate-200/80">
+                            <p class="font-display font-bold text-slate-700">${adm.emptyOrdersTitle}</p>
+                            <p class="text-sm text-slate-500 mt-1">${adm.emptyOrdersDesc}</p>
+                        </div>
+                    `;
+                } else {
+                    ordersContainer.innerHTML = this.state.orders.map(ord => `
+                        <div class="bg-white rounded-2xl p-5 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-mint/20 text-brand-dark">${adm.deliveredBadge}</span>
+                                    <span class="text-xs text-slate-400">${ord.createdAt ? new Date(ord.createdAt).toLocaleString(lang === 'pt' ? 'pt-BR' : lang === 'en' ? 'en-US' : 'es-ES') : ''}</span>
+                                </div>
+                                <p class="font-display font-bold text-base text-brand-dark mt-1">${ord.productTitle}</p>
+                                <p class="text-xs text-slate-600 mt-0.5">${adm.clientLabel} <strong>${ord.customerName}</strong> (${ord.customerEmail}) · ${adm.viaLabel} ${ord.paymentMethod}</p>
+                            </div>
+                            <div class="text-left sm:text-right">
+                                <p class="font-display font-extrabold text-lg text-brand-dark">${ord.price}</p>
+                                <p class="text-[11px] text-emerald-700 font-medium">${ord.fileName || ''}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            },
+
+            openProductFormModal(productId = null) {
+                const modal = document.getElementById('admin-product-modal');
+                const formTitle = document.getElementById('admin-form-title');
+                const formDict = I18N[this.state.lang].adminForm;
+                document.getElementById('admin-product-form').reset();
+
+                if (productId) {
+                    const prod = this.state.products.find(p => p.id === productId);
+                    if (!prod) return;
+                    formTitle.textContent = formDict.editTitle;
+                    document.getElementById('prod-edit-id').value = prod.id;
+                    document.getElementById('prod-category').value = prod.category;
+                    document.getElementById('prod-weeks').value = prod.weeks;
+                    document.getElementById('prod-title-pt').value = prod.title.pt || '';
+                    document.getElementById('prod-title-es').value = prod.title.es || '';
+                    document.getElementById('prod-title-en').value = prod.title.en || '';
+                    document.getElementById('prod-price-pt').value = prod.prices.pt || '';
+                    document.getElementById('prod-price-usd').value = prod.prices.es || '';
+                    document.getElementById('prod-desc').value = prod.shortDesc.pt || prod.shortDesc.es || '';
+                    document.getElementById('prod-image').value = prod.image || '';
+                    document.getElementById('prod-file-name').value = prod.fileName || '';
+                    document.getElementById('prod-file-url').value = prod.fileUrl || '';
+                    const inc = (prod.includes && (prod.includes.pt || prod.includes.es)) || [];
+                    document.getElementById('prod-includes').value = inc.join('\n');
+                } else {
+                    formTitle.textContent = formDict.createTitle;
+                    document.getElementById('prod-edit-id').value = '';
+                }
+
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+                lucide.createIcons();
+            },
+
+            closeProductFormModal() {
+                const modal = document.getElementById('admin-product-modal');
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            },
+
+            handleLocalFileSelect(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+                document.getElementById('prod-file-name').value = file.name;
+                if (!document.getElementById('prod-file-url').value) {
+                    document.getElementById('prod-file-url').value = `https://coachpro.sport/arquivos/${encodeURIComponent(file.name)}`;
+                }
+            },
+
+            async saveAdminProduct(event) {
+                event.preventDefault();
+                const editId = document.getElementById('prod-edit-id').value;
+                const id = editId || 'prog-' + Date.now();
+
+                const titlePt = document.getElementById('prod-title-pt').value.trim();
+                const titleEs = document.getElementById('prod-title-es').value.trim() || titlePt;
+                const titleEn = document.getElementById('prod-title-en').value.trim() || titlePt;
+
+                const pricePt = document.getElementById('prod-price-pt').value.trim();
+                const priceUsd = document.getElementById('prod-price-usd').value.trim();
+                const desc = document.getElementById('prod-desc').value.trim();
+                const image = document.getElementById('prod-image').value.trim() || 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&w=900&q=80';
+                const fileName = document.getElementById('prod-file-name').value.trim();
+                const fileUrl = document.getElementById('prod-file-url').value.trim();
+                const includesRaw = document.getElementById('prod-includes').value.split('\n').map(s => s.trim()).filter(Boolean);
+                const includesList = includesRaw.length ? includesRaw : ['Acesso digital imediato', 'Planilha e guia em PDF', 'Atualizações gratuitas'];
+
+                const existing = this.state.products.find(p => p.id === id);
+
+                const productPayload = {
+                    id,
+                    category: document.getElementById('prod-category').value,
+                    weeks: parseInt(document.getElementById('prod-weeks').value, 10) || 8,
+                    image,
+                    fileName,
+                    fileUrl,
+                    prices: {
+                        es: priceUsd,
+                        pt: pricePt,
+                        en: priceUsd
+                    },
+                    badge: existing?.badge || { es: 'Nuevo', pt: 'Novo', en: 'New' },
+                    level: existing?.level || { es: 'Todos los niveles', pt: 'Todos os níveis', en: 'All levels' },
+                    title: {
+                        es: titleEs,
+                        pt: titlePt,
+                        en: titleEn
+                    },
+                    shortDesc: {
+                        es: desc,
+                        pt: desc,
+                        en: desc
+                    },
+                    fullDesc: {
+                        es: desc,
+                        pt: desc,
+                        en: desc
+                    },
+                    includes: {
+                        es: includesList,
+                        pt: includesList,
+                        en: includesList
+                    },
+                    modules: existing?.modules || {
+                        es: ['Módulo 1: Fundamentos y Evaluación', 'Módulo 2: Progresión de Cargas', 'Módulo 3: Pico de Rendimiento'],
+                        pt: ['Módulo 1: Fundamentos e Avaliação', 'Módulo 2: Progressão de Cargas', 'Módulo 3: Pico de Performance'],
+                        en: ['Module 1: Foundations & Assessment', 'Module 2: Progressive Overload', 'Module 3: Peak Performance']
+                    }
+                };
+
+                if (db && currentUser) {
+                    try {
+                        await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', id), productPayload);
+                    } catch (e) {
+                        console.error("Save product error:", e);
+                    }
+                } else {
+                    const idx = this.state.products.findIndex(p => p.id === id);
+                    if (idx >= 0) this.state.products[idx] = productPayload;
+                    else this.state.products.unshift(productPayload);
+                    this.renderProductsGrid();
+                    this.renderAdminDashboard();
+                }
+
+                this.closeProductFormModal();
+                lucide.createIcons();
+            },
+
+            async deleteAdminProduct(productId) {
+                if (db && currentUser) {
+                    try {
+                        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'products', productId));
+                    } catch (e) {
+                        console.error("Delete product error:", e);
+                    }
+                } else {
+                    this.state.products = this.state.products.filter(p => p.id !== productId);
+                    this.renderProductsGrid();
+                    this.renderAdminDashboard();
+                    lucide.createIcons();
+                }
+            }
+        };
+
+        // Initialize application when DOM is ready
+        document.addEventListener('DOMContentLoaded', () => {
+            window.app.init();
+        });
+    </script>
+</body>
+</html>
